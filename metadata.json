@@ -1,0 +1,6 @@
+{
+  "name": "Royal Crown Enterprise",
+  "description": "Luxury auto body shop and automotive refinishing studio in Bamboo Bazaar, Shivajinagar, Bengaluru. Specialists in complete car painting, denting, scratch removal, accident repair, and exterior refinishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
