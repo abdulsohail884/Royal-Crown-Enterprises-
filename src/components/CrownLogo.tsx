@@ -8,7 +8,7 @@ export function CrownLogo({ size = 'md' }: CrownLogoProps) {
 
   return (
     <span
-      className={`${boxClass} rounded-sm bg-surface-container-high border border-royal-gold flex items-center justify-center text-primary shrink-0`}
+      className={`${boxClass} rounded-sm bg-[#1e2836] border border-royal-gold flex items-center justify-center text-[#f2cb57] shrink-0`}
       aria-hidden="true"
     >
       <svg

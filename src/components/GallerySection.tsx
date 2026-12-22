@@ -66,19 +66,19 @@ export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
               </div>
 
               {/* Corner Labels */}
-              <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-sm bg-obsidian/85 border border-outline-variant font-label text-xs text-secondary tracking-wider">
+              <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-sm bg-[#141c27]/85 border border-white/25 font-label text-xs text-[#e2e8f0] tracking-wider">
                 Before
               </span>
-              <span className="absolute top-4 right-4 z-10 px-3 py-1 rounded-sm bg-obsidian/85 border border-royal-gold font-label text-xs text-primary tracking-wider">
+              <span className="absolute top-4 right-4 z-10 px-3 py-1 rounded-sm bg-[#141c27]/85 border border-[#f2cb57] font-label text-xs text-[#f2cb57] tracking-wider">
                 After
               </span>
 
               {/* Vertical Divider & Handle */}
               <div
-                className="absolute top-0 bottom-0 z-20 w-0.5 bg-primary pointer-events-none"
+                className="absolute top-0 bottom-0 z-20 w-0.5 bg-[#f2cb57] pointer-events-none"
                 style={{ left: `${sliderValue}%` }}
               >
-                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center border-2 border-obsidian shadow-lg">
+                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#e5bc47] text-[#1d1600] flex items-center justify-center border-2 border-[#141c27] shadow-lg">
                   <MoveHorizontal className="w-5 h-5" aria-hidden="true" />
                 </div>
               </div>

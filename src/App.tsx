@@ -331,7 +331,7 @@ export default function App() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <div className="absolute bottom-4 left-4 right-4 z-20 p-4 rounded-sm bg-obsidian/90 backdrop-blur-xs border border-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <div className="absolute bottom-4 left-4 right-4 z-20 p-4 rounded-sm bg-surface-container-low/95 backdrop-blur-xs border border-outline-variant shadow-md flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <MapPin className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
                     <div className="flex flex-col min-w-0">
@@ -451,7 +451,7 @@ export default function App() {
         type="button"
         onClick={() => openQuickAction('whatsapp')}
         aria-label="Chat with Royal Crown Enterprise on WhatsApp"
-        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-primary text-on-primary border border-obsidian font-label text-xs font-semibold hover:bg-primary-container transition-transform duration-150 hover:scale-105 cursor-pointer shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-primary text-on-primary border border-primary-container font-label text-xs font-semibold hover:bg-primary-container transition-transform duration-150 hover:scale-105 cursor-pointer shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="hidden sm:inline">WhatsApp</span>

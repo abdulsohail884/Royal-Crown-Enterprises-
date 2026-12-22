@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-royal-gold: #d4af37;
-  --color-metallic-silver: #c1c7d3;
-  --color-obsidian: #0a0a0c;
-  --color-charcoal: #18191d;
-  --color-primary: #f2ca50;
-  --color-on-primary: #241a00;
-  --color-primary-container: #d4af37;
-  --color-on-primary-container: #1a1200;
-  --color-secondary: #c1c7d3;
-  --color-on-secondary: #1b1b1f;
-  --color-secondary-container: #2b313a;
-  --color-on-secondary-container: #e3e2e6;
-  --color-background: #0f1013;
-  --color-on-background: #f2f0f4;
-  --color-surface: #121316;
-  --color-surface-dim: #0a0a0c;
-  --color-surface-bright: #2a2c32;
-  --color-surface-container-lowest: #0a0a0c;
-  --color-surface-container-low: #18191d;
-  --color-surface-container: #1e2025;
-  --color-surface-container-high: #282a30;
-  --color-surface-container-highest: #34363e;
-  --color-on-surface: #f2f0f4;
-  --color-on-surface-variant: #b6bcc8;
-  --color-outline: #8b919d;
-  --color-outline-variant: #2e3038;
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-success: #6ee7b7;
-  --color-on-success: #022c22;
-  --color-scrim: #000000;
+  --color-royal-gold: #c4972c;
+  --color-metallic-silver: #384454;
+  --color-obsidian: #1e2836;
+  --color-charcoal: #2c3a4e;
+  --color-primary: #8c650c;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #745308;
+  --color-on-primary-container: #ffffff;
+  --color-secondary: #2c3a4e;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #d5dce6;
+  --color-on-secondary-container: #16202c;
+  --color-background: #e8ebf0;
+  --color-on-background: #1a2433;
+  --color-surface: #e8ebf0;
+  --color-surface-dim: #dce1e9;
+  --color-surface-bright: #f7f8fa;
+  --color-surface-container-lowest: #dde2e9;
+  --color-surface-container-low: #f3f5f8;
+  --color-surface-container: #e4e8ee;
+  --color-surface-container-high: #d5dce6;
+  --color-surface-container-highest: #c7d0dc;
+  --color-on-surface: #1a2433;
+  --color-on-surface-variant: #334154;
+  --color-outline: #525e70;
+  --color-outline-variant: #c2cbd8;
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+  --color-success: #0f766e;
+  --color-on-success: #ffffff;
+  --color-scrim: #0f1620;
 
   --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-headline: "Montserrat", ui-sans-serif, system-ui, sans-serif;
@@ -43,8 +43,8 @@
 
 @layer base {
   html {
-    background-color: #0a0a0c;
-    color: #f2f0f4;
+    background-color: #e8ebf0;
+    color: #1a2433;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
@@ -52,18 +52,12 @@
   body {
     overflow-x: hidden;
   }
-
-  /* Ensure native date picker calendar icon is visible on dark obsidian surfaces */
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.85) sepia(0.25) saturate(2) hue-rotate(5deg);
-    cursor: pointer;
-  }
 }
 
 .studio-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(140, 101, 12, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 101, 12, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 

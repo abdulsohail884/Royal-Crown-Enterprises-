@@ -23,7 +23,7 @@ export function StudioImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-surface-container-high via-surface-container-low to-obsidian text-outline studio-grid-bg ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-surface-container-low via-surface to-surface-container-high text-outline studio-grid-bg ${className}`}
       >
         <Car className="w-8 h-8 text-royal-gold/70" aria-hidden="true" />
         {fallbackTitle ? (

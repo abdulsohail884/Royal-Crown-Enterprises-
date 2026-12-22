@@ -148,10 +148,10 @@ export function LightboxModal({
       >
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-0.5 min-w-0">
-            <p className="font-headline text-base md:text-lg font-semibold text-on-surface truncate">
+            <p className="font-headline text-base md:text-lg font-semibold text-white truncate">
               {item.caption}
             </p>
-            <span className="font-mono text-xs text-outline tabular-nums">
+            <span className="font-mono text-xs text-[#cbd5e1] tabular-nums">
               Frame {activeIndex + 1} of {total} · {item.category}
             </span>
           </div>
@@ -160,7 +160,7 @@ export function LightboxModal({
               type="button"
               onClick={() => onChangeIndex((activeIndex - 1 + total) % total)}
               aria-label="Previous image"
-              className="w-10 h-10 rounded-full border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface hover:border-royal-gold hover:text-primary transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/25 bg-[#1e2836] flex items-center justify-center text-white hover:border-[#f2cb57] hover:text-[#f2cb57] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -168,7 +168,7 @@ export function LightboxModal({
               type="button"
               onClick={() => onChangeIndex((activeIndex + 1) % total)}
               aria-label="Next image"
-              className="w-10 h-10 rounded-full border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface hover:border-royal-gold hover:text-primary transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/25 bg-[#1e2836] flex items-center justify-center text-white hover:border-[#f2cb57] hover:text-[#f2cb57] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -176,14 +176,14 @@ export function LightboxModal({
               type="button"
               onClick={onClose}
               aria-label="Close gallery preview"
-              className="w-10 h-10 rounded-full border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface hover:border-royal-gold hover:text-primary transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/25 bg-[#1e2836] flex items-center justify-center text-white hover:border-[#f2cb57] hover:text-[#f2cb57] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest">
+        <div className="rounded-md overflow-hidden border border-white/15 bg-[#141c27]">
           <StudioImage
             src={item.image}
             alt={item.alt}
