@@ -5,12 +5,20 @@ export const ASSETS = {
   dentingRepair: '/src/assets/images/service_denting_repair_1797892564172.jpg',
   beforePaint: '/src/assets/images/ba_before_paint_1797892564553.jpg',
   afterPaint: '/src/assets/images/ba_after_paint_1797892565683.jpg',
+  productBasecoat3d: '/src/assets/images/basecoat_worker_1797946251969.jpg',
+  productMixing3d: '/src/assets/images/mixing_real_1797944917899.jpg',
+  productClearcoat3d: '/src/assets/images/clearcoat_worker_1797946252569.jpg',
+  productPrimer3d: '/src/assets/images/primer_worker_1797946254904.jpg',
+  productThinner3d: '/src/assets/images/thinner_worker_1797946284354.jpg',
+  productConsumables3d: '/src/assets/images/consumables_worker_1797946284879.jpg',
+  mixingStudio3d: '/src/assets/images/mixing_team_real_1797946284917.jpg',
 } as const;
 
 export const SITE_CONFIG = {
   brandName: 'Royal Crown Enterprise',
-  tagline: 'Restoring Perfection. Redefining Excellence.',
-  locationKicker: 'Bamboo Bazaar · Shivajinagar · Bengaluru',
+  tagline: 'Authorized · Trusted · Reliable',
+  partnerLabel: 'Authorized Channel Partner of Duxone®',
+  locationKicker: 'Authorized Duxone® Partner · Bamboo Bazaar · Shivajinagar · Bengaluru',
   addressLines: [
     'Royal Crown Enterprise',
     'Ground Floor, Haines Road, 3, 1st Cross Rd,',
@@ -25,12 +33,153 @@ export const SITE_CONFIG = {
   phoneTel: '+919844719585',
   whatsappNumber: '919844719585',
   whatsappMessage:
-    'Hello Royal Crown Enterprise, I would like to enquire about your car painting and auto body repair services. Please share more details.',
+    'Hello Royal Crown Enterprise, I would like to enquire about Duxone paints, custom colour mixing, and automotive paint materials. Please share availability and details.',
   mapsDirectionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Ground+Floor%2C+Haines+Road%2C+3%2C+1st+Cross+Rd%2C+Sulthangunta%2C+Shivaji+Nagar%2C+Bengaluru%2C+Karnataka+560051',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=Ground+Floor,+Haines+Road,+3,+1st+Cross+Rd,+Sulthangunta,+Shivaji+Nagar,+Bengaluru,+Karnataka+560051&t=&z=16&ie=UTF8&iwloc=&output=embed',
 } as const;
+
+export type ProductCategory = 'all' | 'coats' | 'prep' | 'consumables';
+export type ProductGraphicKey = 'basecoat' | 'mixing' | 'clearcoat' | 'primer' | 'thinner' | 'consumables';
+
+export interface ProductItem {
+  id: string;
+  index: string;
+  category: Exclude<ProductCategory, 'all'>;
+  categoryLabel: string;
+  title: string;
+  shortDescription: string;
+  detailDescription: string;
+  highlights: string[];
+  image: string;
+  imageAlt: string;
+  graphicKey: ProductGraphicKey;
+}
+
+export const DUXONE_PRODUCTS: ProductItem[] = [
+  {
+    id: 'duxone-basecoats',
+    index: '01',
+    category: 'coats',
+    categoryLabel: 'Colour & Coats',
+    title: 'Duxone® Basecoats & Colour Systems',
+    shortDescription:
+      'Genuine Duxone® solid, metallic, and pearl automotive basecoats formulated for reliable coverage and colour depth.',
+    detailDescription:
+      'Complete Duxone® automotive paint systems supplied directly through our authorized Shivajinagar channel partnership. Formulated for smooth metallic laydown, predictable hiding power, and lasting finish quality across passenger and luxury vehicles.',
+    highlights: [
+      'Solid, metallic, pearl, and mica automotive colours',
+      'Consistent batch-to-batch pigment accuracy',
+      'Available in workshop-ready custom mix quantities',
+    ],
+    image: ASSETS.productBasecoat3d,
+    imageAlt: 'Paint shop technician in apron stirring deep metallic blue automotive basecoat paint beside paint tins and a car colour swatch binder',
+    graphicKey: 'basecoat',
+  },
+  {
+    id: 'colour-mixing-matching',
+    index: '02',
+    category: 'coats',
+    categoryLabel: 'Colour & Coats',
+    title: 'Custom Colour Mixing & Code Matching',
+    shortDescription:
+      'In-house precision tinting and formula matching from OEM paint codes, fuel-flap samples, or existing panels.',
+    detailDescription:
+      'Our dedicated mixing counter prepares exact automotive paint batches for workshops, painters, and vehicle owners. Share your vehicle paint code or bring a physical sample for careful shade matching and verification.',
+    highlights: [
+      'OEM paint code formula retrieval and tinting',
+      'Sample matching for aged or weathered panels',
+      'Freshly mixed batches ready for spray-gun application',
+    ],
+    image: ASSETS.productMixing3d,
+    imageAlt: 'Paint technician wearing nitrile gloves pouring metallic blue paint into a graduated mixing cup on a digital weighing scale in front of a tinting rack',
+    graphicKey: 'mixing',
+  },
+  {
+    id: 'clear-coats-hardeners',
+    index: '03',
+    category: 'coats',
+    categoryLabel: 'Colour & Coats',
+    title: 'Clear Coats & Hardeners',
+    shortDescription:
+      'High-gloss 2K clear coats and matched activators built for crisp reflection, chemical resistance, and UV durability.',
+    detailDescription:
+      'Supplying matched Duxone® clear coat and hardener systems suited for spot repairs, single-panel blending, and full-body resprays in Bengaluru workshop conditions.',
+    highlights: [
+      'High-gloss 2K clear coats with deep wet-look clarity',
+      'Matched standard and fast-cure hardeners/activators',
+      'Smooth flow-out to minimize polishing effort',
+    ],
+    image: ASSETS.productClearcoat3d,
+    imageAlt: 'Automotive painter wearing gloves and safety glasses preparing an HVLP spray gun next to clear coat and hardener tins and a glossy dark blue fender',
+    graphicKey: 'clearcoat',
+  },
+  {
+    id: 'primers-putties',
+    index: '04',
+    category: 'prep',
+    categoryLabel: 'Prep & Chemicals',
+    title: 'Primers, Surfacers & Body Putties',
+    shortDescription:
+      '2K filler surfacers, etch primers, anti-corrosion sealers, and smooth-sanding body putties for clean prep.',
+    detailDescription:
+      'Reliable surface foundation materials engineered to adhere strongly to bare metal, aluminum, and plastic substrates while sanding smoothly ahead of basecoat application.',
+    highlights: [
+      '2K high-build primer surfacers and sealers',
+      'Adhesion promoters for bumpers and plastic trim',
+      'Fine-grain polyester putties for pinhole-free leveling',
+    ],
+    image: ASSETS.productPrimer3d,
+    imageAlt: 'Body shop technician spreading automotive body filler putty onto a sanded car fender panel beside primer and putty tins on a wooden bench',
+    graphicKey: 'primer',
+  },
+  {
+    id: 'thinners-reducers',
+    index: '05',
+    category: 'prep',
+    categoryLabel: 'Prep & Chemicals',
+    title: 'Thinners, Reducers & Degreasers',
+    shortDescription:
+      'Matched automotive reducers, surface cleaners, and wax-and-grease removers for spotless paint adhesion.',
+    detailDescription:
+      'Proper solvent balance prevents blushing, orange peel, and solvent pop. We stock matched thinners, panel wipe degreasers, and gun-cleaning solvents tailored to daily workshop use.',
+    highlights: [
+      'Matched reducers for basecoat, primer, and clear coat',
+      'Silicone, wax, and grease removal panel wipes',
+      'Spray-gun cleaning solvents for booth maintenance',
+    ],
+    image: ASSETS.productThinner3d,
+    imageAlt: 'Prep technician in nitrile gloves wiping a sanded car door panel with degreaser and cloth beside blank thinner and reducer tins on a cart',
+    graphicKey: 'thinner',
+  },
+  {
+    id: 'workshop-consumables',
+    index: '06',
+    category: 'consumables',
+    categoryLabel: 'Consumables',
+    title: 'Refinishing Consumables & Supplies',
+    shortDescription:
+      'Abrasives, automotive masking tapes, tack cloths, polishing compounds, and paint-booth essentials.',
+    detailDescription:
+      'One-stop supply for daily auto body and paint shop essentials so your workshop can source coatings and prep consumables together from a single trusted Bengaluru counter.',
+    highlights: [
+      'Dry & wet sanding discs, sheets, and scuff pads',
+      'Heat-resistant automotive masking tapes & paper',
+      'Cutting compounds, finishing polishes, and pads',
+    ],
+    image: ASSETS.productConsumables3d,
+    imageAlt: 'Refinishing technician machine-polishing a glossy dark blue car door behind a bench stocked with sanding discs, masking tape, microfiber cloth, and polish',
+    graphicKey: 'consumables',
+  },
+];
+
+export const COLOUR_MIXING_HIGHLIGHTS = [
+  'OEM paint code & shade-card lookup',
+  'Sample matching for faded panels',
+  'Metallic, pearl & solid finishes',
+  'Small touch-up to full-car quantities',
+] as const;
 
 export type ServiceGraphicKey = 'collision' | 'refinishing' | 'bumper';
 
@@ -52,12 +201,12 @@ export const SERVICES: ServiceItem[] = [
     index: '01',
     title: 'Complete Car Painting',
     shortDescription:
-      'Professional automotive repainting and colour restoration with attention to finish and appearance.',
+      'Professional automotive repainting and colour restoration powered by genuine Duxone® systems.',
     detailDescription:
       'Full-body and panel-level automotive repainting inside a controlled environment, focusing on colour accuracy, smooth clear-coat depth, and factory-grade appearance.',
     highlights: [
       'Controlled downdraft spray booth application',
-      'Spectrophotometric & visual colour matching',
+      'In-house custom colour mixing & code matching',
       'Multi-layer primer, basecoat, and high-gloss clear coat',
     ],
     image: ASSETS.paintingBooth,
@@ -67,7 +216,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'denting-body-repair',
     index: '02',
     title: 'Denting & Body Repair',
-    shortDescription: 'Repair vehicle body damage and restore exterior panels.',
+    shortDescription: 'Repair vehicle body damage and restore exterior panels to clean alignment.',
     detailDescription:
       'Precision sheet-metal denting, panel straightening, and contour restoration to bring exterior bodywork back to clean alignment.',
     highlights: [
@@ -140,12 +289,12 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const ABOUT_CAPABILITIES = [
-  'Automotive body repair',
-  'Professional car painting',
-  'Paint refinishing',
-  'Dent and scratch repair',
-  'Vehicle restoration',
-  'Quality-focused workmanship',
+  'Authorized Duxone® distributor',
+  'Precision colour mixing shop',
+  'Automotive paint materials',
+  'Primers, clear coats & hardeners',
+  'Workshop consumables supply',
+  'Technical refinishing guidance',
 ] as const;
 
 export interface WhyChooseItem {
@@ -156,36 +305,40 @@ export interface WhyChooseItem {
 
 export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
-    title: 'Precision Workmanship',
-    description: 'Accurate panel alignment, surface preparation, and disciplined repair execution.',
-    icon: 'precision',
-  },
-  {
-    title: 'Premium Paint Finishing',
+    title: 'Authorized Duxone® Partner',
     description:
-      'Deep gloss, uniform colour tone, and clean clear-coat application across every panel.',
-    icon: 'layers',
+      'Genuine Duxone® basecoats, clear coats, primers, and hardeners sourced through an authorized channel.',
+    icon: 'quality',
   },
   {
-    title: 'Attention to Detail',
-    description: 'Thorough inspection of edges, trim lines, and reflections under studio lighting.',
+    title: 'Accurate Colour Mixing',
+    description:
+      'Reliable paint-code lookup and careful shade adjustment for seamless single-panel and full-body blends.',
     icon: 'focus',
   },
   {
-    title: 'Professional Body Repair',
+    title: 'Complete Material Range',
     description:
-      'Structured denting and panel restoration for minor scuffs and collision damage alike.',
+      'Basecoats, 2K clears, surfacers, putties, thinners, and abrasives stocked together under one roof.',
+    icon: 'layers',
+  },
+  {
+    title: 'Workshop & Trade Support',
+    description:
+      'Practical application guidance for body shops, painters, and garages seeking consistent spray results.',
     icon: 'engineering',
   },
   {
-    title: 'Customer-Focused Service',
-    description: 'Clear quotations, honest assessments, and direct communication throughout the job.',
-    icon: 'support',
+    title: 'Dependable Batch Quality',
+    description:
+      'Freshly mixed coatings checked carefully before handover for reliable coverage and gloss retention.',
+    icon: 'precision',
   },
   {
-    title: 'Quality-Oriented Solutions',
-    description: "Dedicated to restoring your vehicle's exterior integrity and lasting visual appeal.",
-    icon: 'quality',
+    title: 'Direct Counter Assistance',
+    description:
+      'Straightforward enquiries, honest product recommendations, and responsive WhatsApp and phone support.',
+    icon: 'support',
   },
 ];
 
@@ -246,22 +399,22 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-painting',
     title: 'Complete Car Painting',
-    category: 'Spray Booth',
+    category: 'Duxone® Finish',
     caption: 'Complete Car Painting — Downdraft Spray Booth Finish',
     image: ASSETS.paintingBooth,
     alt: 'Complete car painting inside an illuminated downdraft spray booth',
   },
   {
     id: 'gal-denting',
-    title: 'Dent Repair Transformations',
-    category: 'Sheet Metal',
+    title: 'Panel Prep & Alignment',
+    category: 'Bodywork',
     caption: 'Dent Repair Transformations — Precision Panel Alignment',
     image: ASSETS.dentingRepair,
     alt: 'Automotive dent repair specialist aligning bare-metal door panel',
   },
   {
     id: 'gal-correction',
-    title: 'Mirror-Gloss Refinishing',
+    title: 'Mirror-Gloss Clear Coat',
     category: 'Clear Coat',
     caption: 'Mirror-Gloss Refinishing — Deep Clear-Coat Reflection',
     image: ASSETS.afterPaint,
@@ -277,8 +430,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-craft',
-    title: 'Quality Check & Finishing',
-    category: 'Craftsmanship',
+    title: 'Colour & Finish Inspection',
+    category: 'Quality Check',
     caption: 'Quality Check & Finishing — Linear LED Studio Inspection',
     image: ASSETS.aboutCraftsmanship,
     alt: 'Master craftsman inspecting glossy black fender under studio LED light bars',
@@ -296,23 +449,23 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Vehicle Inspection',
-    description: "Understand the vehicle's condition and repair requirements.",
+    title: 'Share Code or Sample',
+    description: 'Send your vehicle paint code, panel photo, or material requirement list.',
   },
   {
     step: '02',
-    title: 'Estimate & Consultation',
-    description: 'Discuss the work required and provide a quotation.',
+    title: 'Colour Match & Mixing',
+    description: 'We retrieve the formula and custom-mix your exact Duxone® batch at our counter.',
   },
   {
     step: '03',
-    title: 'Repair & Refinishing',
-    description: 'Carry out the agreed body repair and painting work.',
+    title: 'Pack Prep Materials',
+    description: 'Pair your paint with matched hardeners, primers, thinners, and consumables.',
   },
   {
     step: '04',
-    title: 'Quality Check & Delivery',
-    description: 'Inspect the completed work and prepare the vehicle for handover.',
+    title: 'Pickup & Application Support',
+    description: 'Collect ready-to-spray materials with practical mixing and curing guidance.',
   },
 ] as const;
 
@@ -324,48 +477,24 @@ export const VEHICLE_BRANDS = [
   { name: 'Porsche', subtle: false },
   { name: 'Toyota', subtle: false },
   { name: 'Hyundai', subtle: false },
-  { name: 'Passenger Vehicles', subtle: true },
-] as const;
-
-export const TESTIMONIALS = [
-  {
-    service: 'Complete Car Painting',
-    quote:
-      'Editable placeholder — replace with verified customer feedback for Complete Car Painting.',
-    customer: '[Customer Name]',
-    vehicle: '[Vehicle Brand & Model]',
-  },
-  {
-    service: 'Denting & Body Repair',
-    quote:
-      'Editable placeholder — replace with verified customer feedback for Denting & Body Repair.',
-    customer: '[Customer Name]',
-    vehicle: '[Vehicle Brand & Model]',
-  },
-  {
-    service: 'Automotive Refinishing',
-    quote:
-      'Editable placeholder — replace with verified customer feedback for Automotive Refinishing.',
-    customer: '[Customer Name]',
-    vehicle: '[Vehicle Brand & Model]',
-  },
+  { name: 'All Passenger Cars', subtle: true },
 ] as const;
 
 export const LOCAL_SPECIALTIES = [
-  'Auto Body Shop in Shivajinagar',
-  'Car Painting in Bangalore',
-  'Car Denting and Painting in Bengaluru',
-  'Automotive Refinishing in Bangalore',
-  'Car Accident Repair in Bengaluru',
+  'Duxone Distributor in Bengaluru',
+  'Automotive Colour Mixing Shop Shivajinagar',
+  'Car Paint Material Supplier Bangalore',
+  '2K Clear Coat & Primers Bengaluru',
+  'Auto Refinishing Solutions Haines Road',
 ] as const;
 
 export const LEGAL_CONTENT = {
   privacy: {
     title: 'Privacy Policy',
-    body: 'Royal Crown Enterprise uses enquiry details shared via WhatsApp or phone (such as name, phone number, and vehicle information) solely to respond to service enquiries and provide quotations. We do not sell or share your personal contact information with third parties.',
+    body: 'Royal Crown Enterprise uses enquiry details shared via WhatsApp or phone (such as name, phone number, paint code, and material requirements) solely to respond to enquiries and prepare quotations. We do not sell or share your personal contact information with third parties.',
   },
   terms: {
     title: 'Terms and Conditions',
-    body: 'All vehicle repair and painting quotations are confirmed after an in-person inspection at our Bamboo Bazaar, Shivajinagar, Bengaluru workshop. Estimated timelines and scope of work are agreed with the vehicle owner prior to commencing repairs.',
+    body: 'Colour matching and paint material quantities are confirmed against the provided OEM paint code or physical sample at our Bamboo Bazaar, Shivajinagar, Bengaluru counter. Custom-mixed automotive paints are prepared specifically to order.',
   },
 } as const;

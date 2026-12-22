@@ -14,6 +14,7 @@ import {
   GALLERY_ITEMS,
   LEGAL_CONTENT,
   SITE_CONFIG,
+  type ProductItem,
   type ServiceItem,
 } from '../data/siteData';
 import { StudioImage } from './StudioImage';
@@ -26,11 +27,18 @@ export interface QuickActionState {
 }
 
 interface ServiceModalProps {
-  service: ServiceItem | null;
+  service: (ServiceItem | ProductItem) | null;
+  labelPrefix?: string;
   onClose: () => void;
+  onEnquire?: (title: string) => void;
 }
 
-export function ServiceModal({ service, onClose }: ServiceModalProps) {
+export function ServiceModal({
+  service,
+  labelPrefix = 'Service',
+  onClose,
+  onEnquire,
+}: ServiceModalProps) {
   useEffect(() => {
     if (!service) return;
     const onKey = (e: KeyboardEvent) => {
@@ -52,12 +60,12 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-md bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-5"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-md bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-5"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-xs text-primary tabular-nums">
-              Service {service.index}
+              {labelPrefix} {service.index}
             </span>
             <h3
               id="service-modal-title"
@@ -76,6 +84,17 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
           </button>
         </div>
 
+        {service.image ? (
+          <div className="w-full aspect-[16/9] rounded-sm overflow-hidden border border-outline-variant bg-surface-container">
+            <StudioImage
+              src={service.image}
+              alt={service.imageAlt ?? service.title}
+              fallbackTitle={service.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ) : null}
+
         <p className="font-body text-[15px] leading-relaxed text-on-surface-variant">
           {service.detailDescription}
         </p>
@@ -92,14 +111,28 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
           ))}
         </ul>
 
-        <div className="flex justify-end gap-3 pt-2">
+        <div className="flex flex-wrap justify-end gap-3 pt-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-xs font-semibold hover:bg-primary-container transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-sm border border-outline-variant text-secondary font-label text-xs font-semibold hover:border-royal-gold hover:text-primary transition-colors cursor-pointer"
           >
             Close
           </button>
+          {onEnquire ? (
+            <button
+              type="button"
+              onClick={() => {
+                const title = service.title;
+                onClose();
+                onEnquire(title);
+              }}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-xs font-semibold hover:bg-primary-container transition-colors cursor-pointer"
+            >
+              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Enquire on WhatsApp</span>
+            </button>
+          ) : null}
         </div>
       </div>
     </div>

@@ -6,9 +6,9 @@ import { CrownLogo } from './CrownLogo';
 const NAV_LINKS = [
   { href: '#hero', label: 'Home' },
   { href: '#about', label: 'About' },
-  { href: '#services', label: 'Services' },
+  { href: '#products', label: 'Products' },
+  { href: '#mixing', label: 'Mixing' },
   { href: '#gallery', label: 'Gallery' },
-  { href: '#process', label: 'Process' },
   { href: '#location', label: 'Location' },
 ] as const;
 

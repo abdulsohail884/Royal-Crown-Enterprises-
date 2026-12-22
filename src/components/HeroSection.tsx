@@ -34,25 +34,32 @@ export function HeroSection() {
             className="font-display font-extrabold text-white uppercase tracking-tight leading-[1.08] text-balance"
             style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)' }}
           >
-            Perfection in Every Finish.
+            Precision Colour. Genuine Duxone®.
           </h1>
 
           <p className="font-headline text-xl md:text-2xl font-semibold text-[#f2cb57] text-balance">
-            Premium Auto Body Repair &amp; Refinishing Solutions.
+            Authorized Duxone® Distributor, Colour Mixing Shop &amp; Paint Materials.
           </p>
 
           <p className="font-body text-base md:text-[17px] leading-relaxed text-[#e2e8f0] max-w-prose">
-            At Royal Crown Enterprise, we bring vehicles back to life through professional
-            bodywork, precision painting and premium automotive refinishing solutions.
+            Royal Crown Enterprise supplies genuine Duxone® automotive paints, custom colour mixing,
+            clear coats, primers, hardeners, and refinishing materials for workshops and car
+            owners in Bengaluru.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href="#services"
+              href="#products"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#e5bc47] text-[#1d1600] font-label text-sm font-semibold transition-colors duration-150 hover:bg-[#d4a932] whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2cb57]"
             >
-              <span>Explore Our Services</span>
+              <span>Explore Paint Materials</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href="#mixing"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm border border-white/40 bg-[#141c27]/45 text-white font-label text-sm font-semibold transition-colors duration-150 hover:border-[#f2cb57] hover:text-[#f2cb57] whitespace-nowrap"
+            >
+              <span>Colour Mixing Counter</span>
             </a>
           </div>
         </div>
@@ -64,15 +71,15 @@ export function HeroSection() {
             {SITE_CONFIG.tagline}
           </p>
           <div className="hidden sm:flex items-center gap-5 text-xs text-secondary font-body font-medium">
-            <span>Precision Bodywork</span>
+            <span>Duxone® Paints</span>
             <span className="text-outline" aria-hidden="true">
               /
             </span>
-            <span>Automotive Painting</span>
+            <span>Colour Mixing</span>
             <span className="text-outline" aria-hidden="true">
               /
             </span>
-            <span>Exterior Refinishing</span>
+            <span>Paint Materials</span>
           </div>
         </div>
       </div>

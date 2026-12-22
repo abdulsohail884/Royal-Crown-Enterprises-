@@ -24,11 +24,14 @@ import {
   SITE_CONFIG,
   VEHICLE_BRANDS,
   WHY_CHOOSE_ITEMS,
+  type ProductItem,
   type ServiceItem,
   type WhyChooseItem,
 } from './data/siteData';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { ProductsSection } from './components/ProductsSection';
+import { ColourMixingSection } from './components/ColourMixingSection';
 import { ServicesSection } from './components/ServicesSection';
 import { GallerySection } from './components/GallerySection';
 import { CrownLogo } from './components/CrownLogo';
@@ -62,6 +65,7 @@ function WhyChooseIcon({ kind }: { kind: WhyChooseItem['icon'] }) {
 }
 
 export default function App() {
+  const [activeProductModal, setActiveProductModal] = useState<ProductItem | null>(null);
   const [activeServiceModal, setActiveServiceModal] = useState<ServiceItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [legalKind, setLegalKind] = useState<'privacy' | 'terms' | null>(null);
@@ -69,6 +73,12 @@ export default function App() {
 
   const openQuickAction = (kind: QuickActionKind, href?: string) => {
     setQuickAction({ kind, href });
+  };
+
+  const handleEnquireTopic = (topic: string) => {
+    const msg = `Hello Royal Crown Enterprise, I would like to enquire about ${topic}. Please share availability and pricing details.`;
+    const href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    openQuickAction('whatsapp', href);
   };
 
   return (
@@ -98,16 +108,16 @@ export default function App() {
 
             <div className="lg:col-span-6 flex flex-col justify-center gap-6">
               <span className="font-label text-xs font-semibold text-primary tracking-[0.16em]">
-                About Royal Crown Enterprise
+                {SITE_CONFIG.partnerLabel}
               </span>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
-                Craftsmanship That Brings Every Vehicle Back to Life.
+                Trusted Duxone® Distributor, Colour Mixing &amp; Paint Material Solutions.
               </h2>
               <p className="font-body text-base md:text-[17px] leading-relaxed text-on-surface-variant">
-                Royal Crown Enterprise is an automotive body shop and refinishing destination in
-                Bamboo Bazaar, Shivajinagar, Bengaluru. We focus on delivering quality body repair,
-                professional painting and refinishing solutions with attention to detail and
-                customer satisfaction.
+                Royal Crown Enterprise is an authorized channel partner of Duxone® in Bamboo
+                Bazaar, Shivajinagar, Bengaluru. We run an in-house automotive colour mixing shop
+                and supply complete paint materials, primers, clear coats, hardeners, and
+                refinishing consumables for workshops and car owners.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -130,7 +140,19 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. Our Premium Services */}
+        {/* 3. Duxone® Paint Materials Catalog */}
+        <ProductsSection
+          onViewProduct={setActiveProductModal}
+          onEnquireProduct={handleEnquireTopic}
+        />
+
+        {/* 4. In-House Colour Mixing Shop */}
+        <ColourMixingSection
+          onMessageMixingDesk={() => handleEnquireTopic('custom automotive colour mixing and shade matching')}
+          onCallMixingDesk={() => openQuickAction('call', `tel:${SITE_CONFIG.phoneTel}`)}
+        />
+
+        {/* 5. Automotive Refinishing Services */}
         <ServicesSection onViewService={setActiveServiceModal} />
 
         {/* 4. Why Choose Royal Crown Enterprise */}
@@ -182,10 +204,10 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
             <div className="flex flex-col gap-3 max-w-2xl">
               <span className="font-label text-xs font-semibold text-primary tracking-[0.16em]">
-                Our Process
+                How Ordering Works
               </span>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
-                Four-Step Restoration Journey
+                Four-Step Colour Mixing &amp; Supply Flow
               </h2>
             </div>
 
@@ -393,10 +415,22 @@ export default function App() {
                 About Us
               </a>
               <a
+                href="#products"
+                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
+              >
+                Duxone® Products
+              </a>
+              <a
+                href="#mixing"
+                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
+              >
+                Colour Mixing Shop
+              </a>
+              <a
                 href="#services"
                 className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
               >
-                Our Services
+                Refinishing Services
               </a>
               <a
                 href="#gallery"
@@ -459,8 +493,16 @@ export default function App() {
 
       {/* Modals */}
       <ServiceModal
+        service={activeProductModal}
+        labelPrefix="Duxone® Material"
+        onClose={() => setActiveProductModal(null)}
+        onEnquire={handleEnquireTopic}
+      />
+      <ServiceModal
         service={activeServiceModal}
+        labelPrefix="Service"
         onClose={() => setActiveServiceModal(null)}
+        onEnquire={handleEnquireTopic}
       />
       <LightboxModal
         activeIndex={lightboxIndex}
