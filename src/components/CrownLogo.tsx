@@ -15,7 +15,7 @@ export function CrownLogo({ size = 'md', tone = 'blue' }: CrownLogoProps) {
   return (
     <img
       src={src}
-      alt="Royal Crown Enterprise monogram emblem"
+      alt="Royal Crown Enterprises monogram emblem"
       className={`${sizeClass} object-contain shrink-0 select-none`}
     />
   );

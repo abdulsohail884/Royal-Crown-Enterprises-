@@ -6,22 +6,28 @@ export const ASSETS = {
   dentingRepair: '/src/assets/images/service_denting_repair_1797892564172.jpg',
   beforePaint: '/src/assets/images/ba_before_paint_1797892564553.jpg',
   afterPaint: '/src/assets/images/ba_after_paint_1797892565683.jpg',
-  productBasecoat3d: '/src/assets/images/basecoat_worker_1797946251969.jpg',
-  productMixing3d: '/src/assets/images/mixing_real_1797944917899.jpg',
+  productBasecoat3d: '/src/assets/images/duxone_basecoat_work_1798035694311.jpg',
+  productMixing3d: '/src/assets/images/duxone_mixing_single_1798035734617.jpg',
   productClearcoat3d: '/src/assets/images/clearcoat_worker_1797946252569.jpg',
   productPrimer3d: '/src/assets/images/primer_worker_1797946254904.jpg',
   productThinner3d: '/src/assets/images/thinner_worker_1797946284354.jpg',
   productConsumables3d: '/src/assets/images/consumables_worker_1797946284879.jpg',
-  mixingStudio3d: '/src/assets/images/mixing_team_real_1797946284917.jpg',
+  mixingStudio3d: '/src/assets/images/duxone_rack_team_1798035694822.jpg',
+  duxoneRackReal: '/assets/aistudio/image_f21f5e58.png',
+  serviceCollision: '/src/assets/images/service_collision_work_1798035732393.jpg',
+  serviceRefinishing: '/src/assets/images/service_refinish_work_1798035734975.jpg',
+  serviceBumper: '/src/assets/images/service_bumper_work_1798035734722.jpg',
+  aboutShopCounter: '/src/assets/images/about_shop_counter_1798036555174.jpg',
+  aboutGlazeRed: '/src/assets/images/about_glaze_red_match_1798037142432.jpg',
 } as const;
 
 export const SITE_CONFIG = {
-  brandName: 'Royal Crown Enterprise',
+  brandName: 'Royal Crown Enterprises',
   tagline: 'Symbol of Excellence · Authorized · Trusted',
   partnerLabel: 'Authorized Channel Partner of Duxone®',
   locationKicker: 'Authorized Duxone® Partner · Bamboo Bazaar · Shivajinagar · Bengaluru',
   addressLines: [
-    'Royal Crown Enterprise',
+    'Royal Crown Enterprises',
     'Ground Floor, Haines Road, 3, 1st Cross Rd,',
     'Sulthangunta, Shivaji Nagar, Bengaluru,',
     'Karnataka 560051',
@@ -30,11 +36,11 @@ export const SITE_CONFIG = {
     'Ground Floor, Haines Road, 3, 1st Cross Rd, Sulthangunta, Shivaji Nagar, Bengaluru 560051',
   addressFull:
     'Ground Floor, Haines Road, 3, 1st Cross Rd, Sulthangunta, Shivaji Nagar, Bengaluru, Karnataka 560051',
-  phoneDisplay: '+91 98447 19585',
-  phoneTel: '+919844719585',
-  whatsappNumber: '919844719585',
+  phoneDisplay: '+91 98447 19514',
+  phoneTel: '+919844719514',
+  whatsappNumber: '919844719514',
   whatsappMessage:
-    'Hello Royal Crown Enterprise, I would like to enquire about Duxone paints, custom colour mixing, and automotive paint materials. Please share availability and details.',
+    'Hello Royal Crown Enterprises, I would like to enquire about Duxone paints, custom colour mixing, and automotive paint materials. Please share availability and details.',
   mapsDirectionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Ground+Floor%2C+Haines+Road%2C+3%2C+1st+Cross+Rd%2C+Sulthangunta%2C+Shivaji+Nagar%2C+Bengaluru%2C+Karnataka+560051',
   mapsEmbedUrl:
@@ -75,7 +81,7 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
       'Available in workshop-ready custom mix quantities',
     ],
     image: ASSETS.productBasecoat3d,
-    imageAlt: 'Paint shop technician in apron stirring deep metallic blue automotive basecoat paint beside paint tins and a car colour swatch binder',
+    imageAlt: 'Technician checking a blue Duxone basecoat toner can and metallic colour swatch card in front of the Duxone mixing rack',
     graphicKey: 'basecoat',
   },
   {
@@ -94,7 +100,7 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
       'Freshly mixed batches ready for spray-gun application',
     ],
     image: ASSETS.productMixing3d,
-    imageAlt: 'Paint technician wearing nitrile gloves pouring metallic blue paint into a graduated mixing cup on a digital weighing scale in front of a tinting rack',
+    imageAlt: 'Colour mixing technician pouring metallic blue paint from a blue Duxone toner can onto a digital weighing scale in front of the mixing rack',
     graphicKey: 'mixing',
   },
   {
@@ -255,6 +261,8 @@ export const SERVICES: ServiceItem[] = [
       'Panel repair, replacement, and gap calibration',
       'Seamless adjacent-panel colour blending',
     ],
+    image: ASSETS.serviceCollision,
+    imageAlt: 'Auto body technician aligning a car door and fender panel with a straightedge and bodywork hammer',
     graphicKey: 'collision',
   },
   {
@@ -270,6 +278,8 @@ export const SERVICES: ServiceItem[] = [
       'Dust-minimised curing and surface de-nibbing',
       'Deep wet-look clarity across curved body lines',
     ],
+    image: ASSETS.serviceRefinishing,
+    imageAlt: 'Paint technician inspecting a freshly painted metallic blue car hood under a handheld LED match lamp',
     graphicKey: 'refinishing',
   },
   {
@@ -285,6 +295,8 @@ export const SERVICES: ServiceItem[] = [
       'Spot repair and full-panel repainting options',
       'Clean trim masking, refitting, and final polish',
     ],
+    image: ASSETS.serviceBumper,
+    imageAlt: 'Automotive technician sanding and preparing a detached car bumper on a trestle stand',
     graphicKey: 'bumper',
   },
 ];
@@ -492,7 +504,7 @@ export const LOCAL_SPECIALTIES = [
 export const LEGAL_CONTENT = {
   privacy: {
     title: 'Privacy Policy',
-    body: 'Royal Crown Enterprise uses enquiry details shared via WhatsApp or phone (such as name, phone number, paint code, and material requirements) solely to respond to enquiries and prepare quotations. We do not sell or share your personal contact information with third parties.',
+    body: 'Royal Crown Enterprises uses enquiry details shared via WhatsApp or phone (such as name, phone number, paint code, and material requirements) solely to respond to enquiries and prepare quotations. We do not sell or share your personal contact information with third parties.',
   },
   terms: {
     title: 'Terms and Conditions',

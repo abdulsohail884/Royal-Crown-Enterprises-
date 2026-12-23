@@ -76,7 +76,7 @@ export default function App() {
   };
 
   const handleEnquireTopic = (topic: string) => {
-    const msg = `Hello Royal Crown Enterprise, I would like to enquire about ${topic}. Please share availability and pricing details.`;
+    const msg = `Hello Royal Crown Enterprises, I would like to enquire about ${topic}. Please share availability and pricing details.`;
     const href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     openQuickAction('whatsapp', href);
   };
@@ -89,7 +89,7 @@ export default function App() {
         {/* 1. Hero Section */}
         <HeroSection />
 
-        {/* 2. About Royal Crown Enterprise */}
+        {/* 2. About Royal Crown Enterprises */}
         <section
           id="about"
           className="py-16 md:py-24 bg-white border-t border-outline-variant"
@@ -99,30 +99,11 @@ export default function App() {
               <div className="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-[0_14px_34px_rgba(29,111,165,0.12)]">
                 <div className="h-[3px] w-full duxone-stripe" aria-hidden="true" />
                 <StudioImage
-                  src={ASSETS.aboutCraftsmanship}
-                  alt="Automotive refinishing specialist inspecting glossy paintwork under precision studio lighting"
-                  fallbackTitle="Master Craftsmanship Studio"
-                  className="w-full h-80 md:h-[440px] object-cover"
+                  src={ASSETS.aboutGlazeRed}
+                  alt="Technician in white cotton gloves checking a brushed metal paddle dipped in glossy Glaze Red metallic paint beside base and tinted swatch cards at the Duxone mixing rack"
+                  fallbackTitle="MG Hector Glaze Red — Two-Stage Colour Matching"
+                  className="w-full h-80 md:h-[440px] object-cover object-center"
                 />
-                {/* Unique Full PDF Logo Lockup Card */}
-                <div className="absolute bottom-4 left-4 p-3.5 sm:p-4 rounded-sm bg-white/95 backdrop-blur-sm border border-outline-variant shadow-lg flex items-center gap-3.5">
-                  <img
-                    src="/assets/logo/royal-crown-full-blue.png"
-                    alt="Royal Crown Enterprise — Symbol of Excellence"
-                    className="h-14 sm:h-16 w-auto object-contain"
-                  />
-                  <div className="hidden sm:flex flex-col border-l border-outline-variant pl-3.5 leading-snug">
-                    <span className="font-label text-[10px] font-bold text-secondary tracking-[0.14em] uppercase">
-                      Authorized Partner
-                    </span>
-                    <span className="font-headline text-sm font-bold text-on-surface">
-                      Duxone® by Axalta
-                    </span>
-                    <span className="font-body text-xs text-outline">
-                      Bengaluru
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -130,17 +111,21 @@ export default function App() {
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-0.5 w-6 bg-primary" aria-hidden="true" />
                 <span className="font-label text-xs font-bold text-primary tracking-[0.16em] uppercase">
-                  {SITE_CONFIG.partnerLabel}
+                  About Us · {SITE_CONFIG.partnerLabel}
                 </span>
               </div>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
-                Trusted Duxone® Distributor, Colour Mixing &amp; Paint Material Solutions.
+                Premier Destination for Automotive Refinishing in Bengaluru.
               </h2>
               <p className="font-body text-base md:text-[17px] leading-relaxed text-on-surface-variant">
-                Royal Crown Enterprise is an authorized channel partner of Duxone® in Bamboo
-                Bazaar, Shivajinagar, Bengaluru. We run an in-house automotive colour mixing shop
-                and supply complete paint materials, primers, clear coats, hardeners, and
-                refinishing consumables for workshops and car owners.
+                Since opening in 2026, Royal Crown Enterprises has become a premier destination for
+                automotive refinishing in Bengaluru. As an authorized Duxone channel partner, this
+                trusted auto care products store and body shop offers a comprehensive selection of
+                premium automotive paint materials. They cater to both professional garages and
+                individual car enthusiasts, providing high-quality solutions for every project.
+                Their extensive inventory features top-tier brands, ensuring that customers have
+                access to a complete range of paint systems, primers, clear coats, and fillers to
+                achieve a flawless finish every time.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
@@ -178,7 +163,7 @@ export default function App() {
         {/* 5. Automotive Refinishing Services */}
         <ServicesSection onViewService={setActiveServiceModal} />
 
-        {/* 6. Why Choose Royal Crown Enterprise */}
+        {/* 6. Why Choose Royal Crown Enterprises */}
         <section
           id="why-choose"
           className="py-16 md:py-24 bg-white border-t border-outline-variant"
@@ -192,7 +177,7 @@ export default function App() {
                 </span>
               </div>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
-                Why Choose Royal Crown Enterprise?
+                Why Choose Royal Crown Enterprises?
               </h2>
             </div>
 
@@ -326,7 +311,7 @@ export default function App() {
                 </span>
               </div>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
-                Visit Royal Crown Enterprise.
+                Visit Royal Crown Enterprises.
               </h2>
 
               <div className="p-5 rounded-md bg-surface-container-lowest border border-outline-variant border-l-4 border-l-primary flex flex-col gap-3">
@@ -390,7 +375,7 @@ export default function App() {
             <div className="lg:col-span-7">
               <div className="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest studio-grid-bg h-80 md:h-[460px] shadow-[0_12px_32px_rgba(29,111,165,0.09)]">
                 <iframe
-                  title="Royal Crown Enterprise Location — Ground Floor, Haines Road, 3, 1st Cross Rd, Sulthangunta, Shivaji Nagar, Bengaluru"
+                  title="Royal Crown Enterprises Location — Ground Floor, Haines Road, 3, 1st Cross Rd, Sulthangunta, Shivaji Nagar, Bengaluru"
                   src={SITE_CONFIG.mapsEmbedUrl}
                   className="relative z-10 w-full h-full border-0"
                   loading="lazy"
@@ -529,7 +514,7 @@ export default function App() {
 
           <div className="mt-10 pt-6 border-t border-white/25 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="font-body text-xs text-[#e0effa]">
-              © 2026 Royal Crown Enterprise. All rights reserved.
+              © 2026 Royal Crown Enterprises. All rights reserved.
             </p>
             <p className="font-body text-xs text-[#e0effa]">
               Haines Road, Shivaji Nagar, Bengaluru 560051
@@ -542,7 +527,7 @@ export default function App() {
       <button
         type="button"
         onClick={() => openQuickAction('whatsapp')}
-        aria-label="Chat with Royal Crown Enterprise on WhatsApp"
+        aria-label="Chat with Royal Crown Enterprises on WhatsApp"
         className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-primary text-on-primary border border-primary-container font-label text-xs font-semibold hover:bg-primary-container transition-transform duration-150 hover:scale-105 cursor-pointer shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />

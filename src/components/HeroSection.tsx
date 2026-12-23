@@ -17,19 +17,15 @@ export function HeroSection() {
     >
       <div className="relative flex-1 min-h-[520px] lg:min-h-[600px] flex items-center">
         <StudioImage
-          src={ASSETS.heroSilverSky}
-          alt="Pearl-silver metallic luxury sedan reflecting soft sunlit sky clouds showcasing precision automotive paint finish"
-          fallbackTitle="Royal Crown Enterprise — Duxone® Paint Systems"
+          src={ASSETS.duxoneRackReal}
+          alt="Royal Crown Enterprises authorized Duxone automotive paint mixing rack loaded with blue toner cans"
+          fallbackTitle="Royal Crown Enterprises — Duxone® Paint Systems"
           loading="eager"
-          className="absolute inset-0 w-full h-full object-cover object-right md:object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Bright, airy frosted sky-white gradient scrim for crisp dark-slate headline legibility */}
+        {/* Clean left-to-right light readability scrim preserving the real Duxone mixing rack on the right */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#f7fbff]/92 via-[#eff6fc]/72 to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#eaf3fb]/60 via-transparent to-white/30"
+          className="absolute inset-0 bg-gradient-to-r from-white/95 via-[#f2f7fc]/88 md:via-[#f2f7fc]/76 to-[#f2f7fc]/40 md:to-[#f2f7fc]/10"
           aria-hidden="true"
         />
 
@@ -51,12 +47,6 @@ export function HeroSection() {
 
             <p className="font-headline text-lg md:text-[22px] font-semibold text-secondary text-balance">
               Authorized Duxone® Distributor, Colour Mixing Shop &amp; Paint Materials.
-            </p>
-
-            <p className="font-body text-base md:text-[17px] leading-relaxed text-on-surface-variant max-w-prose">
-              Royal Crown Enterprise supplies genuine Duxone® automotive paints, custom colour
-              mixing, clear coats, primers, hardeners, and refinishing materials for workshops and
-              car owners across Bengaluru.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-3">

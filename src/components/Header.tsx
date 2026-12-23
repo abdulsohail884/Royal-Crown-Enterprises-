@@ -44,21 +44,17 @@ export function Header() {
             className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
           >
             <CrownLogo size="md" tone="blue" />
-            <div className="flex flex-col leading-none">
+            <div className="inline-flex flex-col w-fit leading-none">
               <span className="font-headline text-sm sm:text-[15px] font-bold text-primary tracking-[0.06em] uppercase whitespace-nowrap">
                 {SITE_CONFIG.brandName}
               </span>
               <span className="mt-1 font-label text-[9.5px] font-semibold text-outline tracking-[0.15em] uppercase whitespace-nowrap">
                 Authorized Duxone® Partner
               </span>
-              <svg
-                viewBox="0 0 180 8"
-                className="w-36 sm:w-44 h-2 mt-0.5 text-[#a9cfe8]"
-                fill="none"
+              <span
+                className="block w-full h-[2px] mt-1.5 rounded-full duxone-stripe"
                 aria-hidden="true"
-              >
-                <polygon points="0,1 180,6 180,8 0,3.5" fill="currentColor" />
-              </svg>
+              />
             </div>
           </a>
 

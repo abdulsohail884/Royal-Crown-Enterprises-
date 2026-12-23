@@ -307,7 +307,7 @@ export function QuickActionModal({ action, onClose }: QuickActionModalProps) {
   if (!action) return null;
 
   let title = 'WhatsApp Enquiry';
-  let description = `Message Royal Crown Enterprise on WhatsApp (${SITE_CONFIG.phoneDisplay}) with your vehicle details.`;
+  let description = `Message Royal Crown Enterprises on WhatsApp (${SITE_CONFIG.phoneDisplay}) with your vehicle details.`;
   let copyValue: string = SITE_CONFIG.whatsappMessage;
   let externalHref =
     action.href ??
@@ -319,7 +319,7 @@ export function QuickActionModal({ action, onClose }: QuickActionModalProps) {
   let Icon = MessageCircle;
 
   if (action.kind === 'call') {
-    title = 'Call Royal Crown Enterprise';
+    title = 'Call Royal Crown Enterprises';
     description =
       'Speak directly with our workshop team at Haines Road, Shivaji Nagar, Bengaluru to schedule your vehicle inspection.';
     copyValue = SITE_CONFIG.phoneDisplay;
