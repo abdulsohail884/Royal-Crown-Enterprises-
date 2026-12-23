@@ -92,24 +92,47 @@ export default function App() {
         {/* 2. About Royal Crown Enterprise */}
         <section
           id="about"
-          className="py-16 md:py-24 bg-surface border-t border-outline-variant"
+          className="py-16 md:py-24 bg-white border-t border-outline-variant"
         >
-          <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6">
-              <div className="rounded-md overflow-hidden border border-outline-variant bg-surface-container-low h-full">
+              <div className="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-[0_14px_34px_rgba(29,111,165,0.12)]">
+                <div className="h-[3px] w-full duxone-stripe" aria-hidden="true" />
                 <StudioImage
                   src={ASSETS.aboutCraftsmanship}
-                  alt="Automotive refinishing specialist inspecting glossy black paintwork under precision studio lighting"
+                  alt="Automotive refinishing specialist inspecting glossy paintwork under precision studio lighting"
                   fallbackTitle="Master Craftsmanship Studio"
-                  className="w-full h-80 md:h-[440px] lg:h-full object-cover"
+                  className="w-full h-80 md:h-[440px] object-cover"
                 />
+                {/* Unique Full PDF Logo Lockup Card */}
+                <div className="absolute bottom-4 left-4 p-3.5 sm:p-4 rounded-sm bg-white/95 backdrop-blur-sm border border-outline-variant shadow-lg flex items-center gap-3.5">
+                  <img
+                    src="/assets/logo/royal-crown-full-blue.png"
+                    alt="Royal Crown Enterprise — Symbol of Excellence"
+                    className="h-14 sm:h-16 w-auto object-contain"
+                  />
+                  <div className="hidden sm:flex flex-col border-l border-outline-variant pl-3.5 leading-snug">
+                    <span className="font-label text-[10px] font-bold text-secondary tracking-[0.14em] uppercase">
+                      Authorized Partner
+                    </span>
+                    <span className="font-headline text-sm font-bold text-on-surface">
+                      Duxone® by Axalta
+                    </span>
+                    <span className="font-body text-xs text-outline">
+                      Bengaluru
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div className="lg:col-span-6 flex flex-col justify-center gap-6">
-              <span className="font-label text-xs font-semibold text-primary tracking-[0.16em]">
-                {SITE_CONFIG.partnerLabel}
-              </span>
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-0.5 w-6 bg-primary" aria-hidden="true" />
+                <span className="font-label text-xs font-bold text-primary tracking-[0.16em] uppercase">
+                  {SITE_CONFIG.partnerLabel}
+                </span>
+              </div>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
                 Trusted Duxone® Distributor, Colour Mixing &amp; Paint Material Solutions.
               </h2>
@@ -120,16 +143,16 @@ export default function App() {
                 refinishing consumables for workshops and car owners.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                 {ABOUT_CAPABILITIES.map((capability, idx) => {
                   const Icon = CAPABILITY_ICONS[idx % CAPABILITY_ICONS.length];
                   return (
                     <div
                       key={capability}
-                      className="flex items-center gap-3 p-3.5 rounded-sm bg-surface-container-low border border-outline-variant"
+                      className="flex items-center gap-3 p-3.5 rounded-sm bg-surface-container-lowest border border-outline-variant border-l-2 border-l-secondary"
                     >
                       <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                      <span className="font-title text-[15px] font-semibold text-on-surface">
+                      <span className="font-title text-[14px] font-bold text-on-surface">
                         {capability}
                       </span>
                     </div>
@@ -155,16 +178,19 @@ export default function App() {
         {/* 5. Automotive Refinishing Services */}
         <ServicesSection onViewService={setActiveServiceModal} />
 
-        {/* 4. Why Choose Royal Crown Enterprise */}
+        {/* 6. Why Choose Royal Crown Enterprise */}
         <section
           id="why-choose"
-          className="py-16 md:py-24 bg-surface border-t border-outline-variant"
+          className="py-16 md:py-24 bg-white border-t border-outline-variant"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
             <div className="flex flex-col gap-3 max-w-2xl">
-              <span className="font-label text-xs font-semibold text-primary tracking-[0.16em]">
-                The Royal Crown Standard
-              </span>
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-0.5 w-6 bg-primary" aria-hidden="true" />
+                <span className="font-label text-xs font-bold text-primary tracking-[0.16em] uppercase">
+                  The Royal Crown Standard
+                </span>
+              </div>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
                 Why Choose Royal Crown Enterprise?
               </h2>
@@ -174,13 +200,13 @@ export default function App() {
               {WHY_CHOOSE_ITEMS.map((item) => (
                 <div
                   key={item.title}
-                  className="p-6 rounded-md bg-surface-container-low border border-outline-variant flex items-start gap-4"
+                  className="group p-6 rounded-md bg-surface-container-lowest border border-outline-variant border-t-2 border-t-transparent hover:border-t-primary hover:bg-white hover:shadow-[0_12px_28px_rgba(29,111,165,0.09)] flex items-start gap-4 transition-all duration-200"
                 >
-                  <span className="w-12 h-12 rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                  <span className="w-12 h-12 rounded-sm bg-secondary-container text-primary group-hover:bg-primary group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
                     <WhyChooseIcon kind={item.icon} />
                   </span>
                   <div className="flex flex-col gap-1.5">
-                    <h3 className="font-headline text-base font-semibold text-on-surface">
+                    <h3 className="font-headline text-base font-bold text-on-surface">
                       {item.title}
                     </h3>
                     <p className="font-body text-sm leading-relaxed text-on-surface-variant">
@@ -193,34 +219,45 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. Our Work — Before & After Gallery */}
+        {/* 7. Our Work — Before & After Gallery */}
         <GallerySection onOpenLightbox={(idx) => setLightboxIndex(idx)} />
 
-        {/* 6. Our Process */}
+        {/* 8. Our Process */}
         <section
           id="process"
-          className="py-16 md:py-24 bg-surface border-t border-outline-variant"
+          className="py-16 md:py-24 bg-white border-t border-outline-variant"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-12">
             <div className="flex flex-col gap-3 max-w-2xl">
-              <span className="font-label text-xs font-semibold text-primary tracking-[0.16em]">
-                How Ordering Works
-              </span>
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-0.5 w-6 bg-primary" aria-hidden="true" />
+                <span className="font-label text-xs font-bold text-primary tracking-[0.16em] uppercase">
+                  How Ordering Works
+                </span>
+              </div>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
                 Four-Step Colour Mixing &amp; Supply Flow
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {PROCESS_STEPS.map((item) => (
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div
+                className="hidden lg:block absolute top-11 left-12 right-12 h-0.5 duxone-stripe opacity-40 pointer-events-none"
+                aria-hidden="true"
+              />
+              {PROCESS_STEPS.map((item, idx) => (
                 <div
                   key={item.step}
-                  className="p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4"
+                  className="relative p-6 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-4 hover:bg-white hover:border-secondary hover:shadow-[0_10px_24px_rgba(29,111,165,0.09)] transition-all duration-200"
                 >
-                  <span className="font-headline text-2xl font-bold text-primary tabular-nums">
+                  <span
+                    className={`w-10 h-10 rounded-sm flex items-center justify-center font-mono text-sm font-bold text-white tabular-nums shadow-xs ${
+                      idx === PROCESS_STEPS.length - 1 ? 'bg-secondary' : 'bg-primary'
+                    }`}
+                  >
                     {item.step}
                   </span>
-                  <h3 className="font-headline text-lg font-semibold text-on-surface">
+                  <h3 className="font-headline text-lg font-bold text-on-surface">
                     {item.title}
                   </h3>
                   <p className="font-body text-sm leading-relaxed text-on-surface-variant">
@@ -232,7 +269,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 7. Premium Vehicle Showcase */}
+        {/* 9. Premium Vehicle Showcase */}
         <section
           id="vehicles"
           className="py-16 md:py-24 bg-surface-container-lowest border-t border-outline-variant"
@@ -240,16 +277,19 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="flex flex-col gap-3 max-w-2xl">
-                <span className="font-label text-xs font-semibold text-primary tracking-[0.16em]">
-                  Premium Vehicle Showcase
-                </span>
+                <div className="inline-flex items-center gap-2.5">
+                  <span className="h-0.5 w-6 bg-primary" aria-hidden="true" />
+                  <span className="font-label text-xs font-bold text-primary tracking-[0.16em] uppercase">
+                    Vehicle Compatibility
+                  </span>
+                </div>
                 <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
                   Built for Luxury &amp; Everyday Passenger Vehicles
                 </h2>
               </div>
               <p className="font-body text-xs leading-relaxed text-outline max-w-md">
-                Illustrative vehicle categories we welcome at our Shivajinagar studio, without
-                claiming official brand partnerships or authorised service status.
+                Illustrative vehicle categories supported with Duxone® colour formulas, without
+                claiming official OEM brand partnerships or authorised service status.
               </p>
             </div>
 
@@ -257,11 +297,11 @@ export default function App() {
               {VEHICLE_BRANDS.map((brand) => (
                 <div
                   key={brand.name}
-                  className="p-5 rounded-sm bg-surface-container-low border border-outline-variant text-center transition-colors duration-150 hover:border-royal-gold/60"
+                  className="p-5 rounded-sm bg-white border border-outline-variant text-center shadow-2xs transition-all duration-150 hover:border-primary hover:-translate-y-0.5"
                 >
                   <span
-                    className={`font-headline text-base font-semibold ${
-                      brand.subtle ? 'text-secondary' : 'text-on-surface'
+                    className={`font-headline text-sm sm:text-base font-bold ${
+                      brand.subtle ? 'text-primary' : 'text-on-surface'
                     }`}
                   >
                     {brand.name}
@@ -272,21 +312,24 @@ export default function App() {
           </div>
         </section>
 
-        {/* 8. Location & Contact */}
+        {/* 10. Location & Contact */}
         <section
           id="location"
-          className="py-16 md:py-24 bg-surface-container-lowest border-t border-outline-variant"
+          className="py-16 md:py-24 bg-white border-t border-outline-variant"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 flex flex-col gap-6">
-              <span className="font-label text-xs font-semibold text-primary tracking-[0.16em]">
-                Find Us in Bengaluru
-              </span>
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-0.5 w-6 bg-primary" aria-hidden="true" />
+                <span className="font-label text-xs font-bold text-primary tracking-[0.16em] uppercase">
+                  Find Us in Bengaluru
+                </span>
+              </div>
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
                 Visit Royal Crown Enterprise.
               </h2>
 
-              <div className="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+              <div className="p-5 rounded-md bg-surface-container-lowest border border-outline-variant border-l-4 border-l-primary flex flex-col gap-3">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-primary mt-0.5 shrink-0" aria-hidden="true" />
                   <p className="font-body text-[15px] leading-relaxed text-on-surface">
@@ -300,7 +343,7 @@ export default function App() {
                 </div>
                 <div className="flex items-center gap-3 pt-3 border-t border-outline-variant">
                   <Phone className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                  <span className="font-label text-sm font-semibold text-secondary tabular-nums">
+                  <span className="font-label text-sm font-bold text-on-surface tabular-nums">
                     {SITE_CONFIG.phoneDisplay}
                   </span>
                 </div>
@@ -310,7 +353,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openQuickAction('directions', SITE_CONFIG.mapsDirectionsUrl)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-primary text-on-primary font-label text-xs font-semibold hover:bg-primary-container transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-primary text-white font-label text-xs font-semibold hover:bg-primary-container transition-colors cursor-pointer whitespace-nowrap shadow-xs"
                 >
                   <Navigation className="w-4 h-4" aria-hidden="true" />
                   <span>Get Directions</span>
@@ -318,7 +361,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openQuickAction('call', `tel:${SITE_CONFIG.phoneTel}`)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-secondary/70 text-secondary font-label text-xs font-semibold hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-secondary text-white font-label text-xs font-semibold hover:bg-primary transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   <span>Call Now</span>
@@ -326,16 +369,16 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openQuickAction('whatsapp')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-outline-variant bg-surface-container text-on-surface font-label text-xs font-semibold hover:border-royal-gold hover:text-primary transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-primary/40 bg-white text-primary font-label text-xs font-semibold hover:bg-secondary-container transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 text-primary" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>WhatsApp Enquiry</span>
                 </button>
               </div>
 
               {/* Clean unboxed service area metadata */}
               <div className="pt-4 border-t border-outline-variant flex flex-col gap-2">
-                <span className="font-label text-xs font-semibold text-outline tracking-wider">
+                <span className="font-label text-xs font-bold text-primary tracking-wider uppercase">
                   Bengaluru Service Areas &amp; Specialties
                 </span>
                 <p className="font-body text-xs leading-relaxed text-on-surface-variant">
@@ -345,7 +388,7 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low studio-grid-bg h-80 md:h-[460px]">
+              <div className="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest studio-grid-bg h-80 md:h-[460px] shadow-[0_12px_32px_rgba(29,111,165,0.09)]">
                 <iframe
                   title="Royal Crown Enterprise Location — Ground Floor, Haines Road, 3, 1st Cross Rd, Sulthangunta, Shivaji Nagar, Bengaluru"
                   src={SITE_CONFIG.mapsEmbedUrl}
@@ -353,11 +396,11 @@ export default function App() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <div className="absolute bottom-4 left-4 right-4 z-20 p-4 rounded-sm bg-surface-container-low/95 backdrop-blur-xs border border-outline-variant shadow-md flex flex-wrap items-center justify-between gap-3">
+                <div className="absolute bottom-4 left-4 right-4 z-20 p-4 rounded-sm bg-white/95 backdrop-blur-xs border border-outline-variant shadow-lg flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <MapPin className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
                     <div className="flex flex-col min-w-0">
-                      <span className="font-headline text-sm font-semibold text-on-surface">
+                      <span className="font-headline text-sm font-bold text-on-surface">
                         {SITE_CONFIG.brandName}
                       </span>
                       <span className="font-body text-xs text-on-surface-variant truncate">
@@ -368,7 +411,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openQuickAction('directions', SITE_CONFIG.mapsDirectionsUrl)}
-                    className="px-3.5 py-2 rounded-sm bg-primary text-on-primary font-label text-xs font-semibold hover:bg-primary-container transition-colors cursor-pointer shrink-0"
+                    className="px-3.5 py-2 rounded-sm bg-primary text-white font-label text-xs font-semibold hover:bg-primary-container transition-colors cursor-pointer shrink-0"
                   >
                     Open in Maps
                   </button>
@@ -379,104 +422,119 @@ export default function App() {
         </section>
       </main>
 
-      {/* 11. Footer */}
-      <footer className="bg-surface-container-lowest border-t border-outline-variant pt-12 pb-24">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
-          <div className="md:col-span-5 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <CrownLogo size="sm" />
-              <span className="font-headline text-sm font-bold text-on-surface uppercase tracking-wider">
-                {SITE_CONFIG.brandName}
+      {/* 11. Fresh Light-Blue Corporate Footer with White PDF Monogram */}
+      <footer className="bg-gradient-to-br from-[#1d6fa5] via-[#2580bc] to-[#3495d1] text-white">
+        <div className="h-[3px] w-full bg-white/30" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto px-4 md:px-6 pt-14 pb-24">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div className="md:col-span-5 flex flex-col gap-4">
+              <div className="flex items-center gap-3.5">
+                <CrownLogo size="md" tone="white" />
+                <div className="flex flex-col leading-none">
+                  <span className="font-headline text-sm sm:text-base font-bold text-white uppercase tracking-wider">
+                    {SITE_CONFIG.brandName}
+                  </span>
+                  <span className="mt-1 font-label text-[10px] font-semibold text-[#dff0fb] tracking-[0.14em] uppercase">
+                    Authorized Duxone® Partner
+                  </span>
+                </div>
+              </div>
+              <p className="font-label text-xs font-semibold text-[#eaf5fc] tracking-wider uppercase">
+                &ldquo;{SITE_CONFIG.tagline}&rdquo;
+              </p>
+              <p className="font-body text-xs leading-relaxed text-[#e0effa] max-w-sm">
+                {SITE_CONFIG.addressFull}.
+              </p>
+              <a
+                href={`tel:${SITE_CONFIG.phoneTel}`}
+                className="inline-flex items-center gap-2 font-label text-sm font-semibold text-white hover:text-[#dff0fb] transition-colors w-fit tabular-nums"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                <span>{SITE_CONFIG.phoneDisplay}</span>
+              </a>
+            </div>
+
+            <div className="md:col-span-4 flex flex-col gap-3">
+              <span className="font-label text-xs font-bold text-[#e6f3fc] tracking-wider uppercase">
+                Quick Links
               </span>
+              <nav className="flex flex-col gap-2" aria-label="Footer Navigation">
+                <a
+                  href="#hero"
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors w-fit"
+                >
+                  Home
+                </a>
+                <a
+                  href="#about"
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors w-fit"
+                >
+                  About Us
+                </a>
+                <a
+                  href="#products"
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors w-fit"
+                >
+                  Duxone® Products
+                </a>
+                <a
+                  href="#mixing"
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors w-fit"
+                >
+                  Colour Mixing Shop
+                </a>
+                <a
+                  href="#services"
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors w-fit"
+                >
+                  Refinishing Services
+                </a>
+                <a
+                  href="#gallery"
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors w-fit"
+                >
+                  Gallery
+                </a>
+                <a
+                  href="#location"
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors w-fit"
+                >
+                  Location
+                </a>
+              </nav>
             </div>
-            <p className="font-body text-sm text-primary">
-              &ldquo;{SITE_CONFIG.tagline}&rdquo;
-            </p>
-            <p className="font-body text-xs leading-relaxed text-outline max-w-sm">
-              {SITE_CONFIG.addressFull}.
-            </p>
-          </div>
 
-          <div className="md:col-span-4 flex flex-col gap-3">
-            <span className="font-label text-xs font-semibold text-on-surface tracking-wider">
-              Quick Links
-            </span>
-            <nav className="flex flex-col gap-2" aria-label="Footer Navigation">
-              <a
-                href="#hero"
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
-              >
-                Home
-              </a>
-              <a
-                href="#about"
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
-              >
-                About Us
-              </a>
-              <a
-                href="#products"
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
-              >
-                Duxone® Products
-              </a>
-              <a
-                href="#mixing"
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
-              >
-                Colour Mixing Shop
-              </a>
-              <a
-                href="#services"
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
-              >
-                Refinishing Services
-              </a>
-              <a
-                href="#gallery"
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
-              >
-                Gallery
-              </a>
-              <a
-                href="#location"
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors w-fit"
-              >
-                Location
-              </a>
-            </nav>
-          </div>
-
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <span className="font-label text-xs font-semibold text-on-surface tracking-wider">
-              Legal
-            </span>
-            <div className="flex flex-col gap-2 items-start">
-              <button
-                type="button"
-                onClick={() => setLegalKind('privacy')}
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-              >
-                Privacy Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => setLegalKind('terms')}
-                className="font-body text-xs text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-              >
-                Terms and Conditions
-              </button>
+            <div className="md:col-span-3 flex flex-col gap-3">
+              <span className="font-label text-xs font-bold text-[#e6f3fc] tracking-wider uppercase">
+                Legal
+              </span>
+              <div className="flex flex-col gap-2 items-start">
+                <button
+                  type="button"
+                  onClick={() => setLegalKind('privacy')}
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors cursor-pointer"
+                >
+                  Privacy Policy
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLegalKind('terms')}
+                  className="font-body text-xs text-white/85 hover:text-white transition-colors cursor-pointer"
+                >
+                  Terms and Conditions
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="max-w-7xl mx-auto px-4 md:px-6 mt-10 pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-body text-xs text-outline">
-            © 2026 Royal Crown Enterprise. All rights reserved.
-          </p>
-          <p className="font-body text-xs text-outline">
-            Haines Road, Shivaji Nagar, Bengaluru 560051
-          </p>
+          <div className="mt-10 pt-6 border-t border-white/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="font-body text-xs text-[#e0effa]">
+              © 2026 Royal Crown Enterprise. All rights reserved.
+            </p>
+            <p className="font-body text-xs text-[#e0effa]">
+              Haines Road, Shivaji Nagar, Bengaluru 560051
+            </p>
+          </div>
         </div>
       </footer>
 

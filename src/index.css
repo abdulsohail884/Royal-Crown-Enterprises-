@@ -1,37 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-royal-gold: #c4972c;
-  --color-metallic-silver: #384454;
-  --color-obsidian: #1e2836;
-  --color-charcoal: #2c3a4e;
-  --color-primary: #8c650c;
+  /* Unified Duxone® Light Blue × Royal Crown Enterprise Palette */
+  --color-royal-gold: #3b95d0;
+  --color-metallic-silver: #5e7890;
+  --color-obsidian: #1d6fa5;
+  --color-charcoal: #2a82bd;
+
+  /* Primary: Airy Duxone Corporate Light-Medium Blue */
+  --color-primary: #1d6fa5;
   --color-on-primary: #ffffff;
-  --color-primary-container: #745308;
+  --color-primary-container: #165985;
   --color-on-primary-container: #ffffff;
-  --color-secondary: #2c3a4e;
+
+  /* Secondary: Bright Sky Blue */
+  --color-secondary: #2b88c9;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #d5dce6;
-  --color-on-secondary-container: #16202c;
-  --color-background: #e8ebf0;
-  --color-on-background: #1a2433;
-  --color-surface: #e8ebf0;
-  --color-surface-dim: #dce1e9;
-  --color-surface-bright: #f7f8fa;
-  --color-surface-container-lowest: #dde2e9;
-  --color-surface-container-low: #f3f5f8;
-  --color-surface-container: #e4e8ee;
-  --color-surface-container-high: #d5dce6;
-  --color-surface-container-highest: #c7d0dc;
-  --color-on-surface: #1a2433;
-  --color-on-surface-variant: #334154;
-  --color-outline: #525e70;
-  --color-outline-variant: #c2cbd8;
+  --color-secondary-container: #e6f2fc;
+  --color-on-secondary-container: #154e75;
+
+  /* Surfaces: Crisp Pure White & Soft Airy Sky-Tint Ice Grey */
+  --color-background: #f2f7fc;
+  --color-on-background: #1a3750;
+  --color-surface: #ffffff;
+  --color-surface-dim: #e4eef7;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #f2f7fc;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #e9f2fa;
+  --color-surface-container-high: #dceaf7;
+  --color-surface-container-highest: #cfe2f2;
+
+  --color-on-surface: #1a3750;
+  --color-on-surface-variant: #446078;
+  --color-outline: #648099;
+  --color-outline-variant: #cde0ef;
+
   --color-error: #b3261e;
   --color-on-error: #ffffff;
   --color-success: #0f766e;
   --color-on-success: #ffffff;
-  --color-scrim: #0f1620;
+  --color-scrim: #123654;
 
   --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-headline: "Montserrat", ui-sans-serif, system-ui, sans-serif;
@@ -43,22 +52,34 @@
 
 @layer base {
   html {
-    background-color: #e8ebf0;
-    color: #1a2433;
+    background-color: #f2f7fc;
+    color: #1a3750;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
+}
+
+/* Clean Duxone-inspired light-blue to silver-sky swoosh stripe */
+.duxone-stripe {
+  background: linear-gradient(
+    90deg,
+    #1d6fa5 0%,
+    #2f8bc9 42%,
+    #70b8e4 76%,
+    #d8ebf8 100%
+  );
 }
 
 .studio-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(140, 101, 12, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(140, 101, 12, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(43, 136, 201, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 136, 201, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 @media (prefers-reduced-motion: reduce) {

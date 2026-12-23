@@ -1,5 +1,6 @@
 export const ASSETS = {
   heroStudio: '/src/assets/images/hero_luxury_studio_1797892562995.jpg',
+  heroSilverSky: '/src/assets/images/hero_silver_sky_1798026666998.jpg',
   aboutCraftsmanship: '/src/assets/images/about_craftsmanship_1797892564197.jpg',
   paintingBooth: '/src/assets/images/service_painting_booth_1797892564259.jpg',
   dentingRepair: '/src/assets/images/service_denting_repair_1797892564172.jpg',
@@ -16,7 +17,7 @@ export const ASSETS = {
 
 export const SITE_CONFIG = {
   brandName: 'Royal Crown Enterprise',
-  tagline: 'Authorized · Trusted · Reliable',
+  tagline: 'Symbol of Excellence · Authorized · Trusted',
   partnerLabel: 'Authorized Channel Partner of Duxone®',
   locationKicker: 'Authorized Duxone® Partner · Bamboo Bazaar · Shivajinagar · Bengaluru',
   addressLines: [

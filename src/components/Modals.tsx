@@ -78,7 +78,7 @@ export function ServiceModal({
             type="button"
             onClick={onClose}
             aria-label="Close service details"
-            className="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-royal-gold hover:text-primary transition-colors shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-primary transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -115,7 +115,7 @@ export function ServiceModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-sm border border-outline-variant text-secondary font-label text-xs font-semibold hover:border-royal-gold hover:text-primary transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-sm border border-outline-variant text-secondary font-label text-xs font-semibold hover:border-secondary hover:text-primary transition-colors cursor-pointer"
           >
             Close
           </button>
@@ -193,7 +193,7 @@ export function LightboxModal({
               type="button"
               onClick={() => onChangeIndex((activeIndex - 1 + total) % total)}
               aria-label="Previous image"
-              className="w-10 h-10 rounded-full border border-white/25 bg-[#1e2836] flex items-center justify-center text-white hover:border-[#f2cb57] hover:text-[#f2cb57] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/30 bg-primary flex items-center justify-center text-white hover:bg-secondary transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -201,7 +201,7 @@ export function LightboxModal({
               type="button"
               onClick={() => onChangeIndex((activeIndex + 1) % total)}
               aria-label="Next image"
-              className="w-10 h-10 rounded-full border border-white/25 bg-[#1e2836] flex items-center justify-center text-white hover:border-[#f2cb57] hover:text-[#f2cb57] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/30 bg-primary flex items-center justify-center text-white hover:bg-secondary transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -209,14 +209,14 @@ export function LightboxModal({
               type="button"
               onClick={onClose}
               aria-label="Close gallery preview"
-              className="w-10 h-10 rounded-full border border-white/25 bg-[#1e2836] flex items-center justify-center text-white hover:border-[#f2cb57] hover:text-[#f2cb57] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/30 bg-primary flex items-center justify-center text-white hover:bg-secondary transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="rounded-md overflow-hidden border border-white/15 bg-[#141c27]">
+        <div className="rounded-md overflow-hidden border border-white/20 bg-[#123654]">
           <StudioImage
             src={item.image}
             alt={item.alt}
@@ -270,7 +270,7 @@ export function LegalModal({ kind, onClose }: LegalModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close legal notice"
-            className="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-royal-gold hover:text-primary transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-primary transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -376,7 +376,7 @@ export function QuickActionModal({ action, onClose }: QuickActionModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close contact dialog"
-            className="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-royal-gold hover:text-primary transition-colors shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-primary transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -393,7 +393,7 @@ export function QuickActionModal({ action, onClose }: QuickActionModalProps) {
           <button
             type="button"
             onClick={handleCopy}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-outline-variant bg-surface-container text-primary font-label text-xs font-semibold hover:border-royal-gold transition-colors cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-outline-variant bg-surface-container text-primary font-label text-xs font-semibold hover:border-secondary transition-colors cursor-pointer"
           >
             {copied ? (
               <>

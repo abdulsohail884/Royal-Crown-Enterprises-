@@ -25,9 +25,9 @@ export function StudioImage({
         aria-label={alt}
         className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-surface-container-low via-surface to-surface-container-high text-outline studio-grid-bg ${className}`}
       >
-        <Car className="w-8 h-8 text-royal-gold/70" aria-hidden="true" />
+        <Car className="w-8 h-8 text-primary/70" aria-hidden="true" />
         {fallbackTitle ? (
-          <span className="font-label text-xs text-secondary/80 tracking-wider px-4 text-center">
+          <span className="font-label text-xs text-primary/80 tracking-wider px-4 text-center">
             {fallbackTitle}
           </span>
         ) : null}

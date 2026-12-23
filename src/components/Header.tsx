@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronRight, Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, Phone, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
 import { CrownLogo } from './CrownLogo';
 
@@ -7,9 +7,9 @@ const NAV_LINKS = [
   { href: '#hero', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#products', label: 'Products' },
-  { href: '#mixing', label: 'Mixing' },
+  { href: '#mixing', label: 'Colours & Mixing' },
   { href: '#gallery', label: 'Gallery' },
-  { href: '#location', label: 'Location' },
+  { href: '#location', label: 'Contact' },
 ] as const;
 
 export function Header() {
@@ -33,31 +33,57 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 lg:h-20 flex items-center justify-between gap-6">
-          {/* Brand Wordmark */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-outline-variant shadow-[0_2px_14px_rgba(29,111,165,0.06)]">
+        {/* Crisp light-blue Duxone top bar */}
+        <div className="h-[3px] w-full duxone-stripe" aria-hidden="true" />
+
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-[68px] lg:h-[78px] flex items-center justify-between gap-6">
+          {/* Brand Lockup with PDF Monogram & Duxone-style slanted swoosh */}
           <a
             href="#hero"
             className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
           >
-            <CrownLogo size="md" />
-            <span className="font-headline text-sm sm:text-base font-bold text-on-surface tracking-wider uppercase whitespace-nowrap shrink-0">
-              {SITE_CONFIG.brandName}
-            </span>
+            <CrownLogo size="md" tone="blue" />
+            <div className="flex flex-col leading-none">
+              <span className="font-headline text-sm sm:text-[15px] font-bold text-primary tracking-[0.06em] uppercase whitespace-nowrap">
+                {SITE_CONFIG.brandName}
+              </span>
+              <span className="mt-1 font-label text-[9.5px] font-semibold text-outline tracking-[0.15em] uppercase whitespace-nowrap">
+                Authorized Duxone® Partner
+              </span>
+              <svg
+                viewBox="0 0 180 8"
+                className="w-36 sm:w-44 h-2 mt-0.5 text-[#a9cfe8]"
+                fill="none"
+                aria-hidden="true"
+              >
+                <polygon points="0,1 180,6 180,8 0,3.5" fill="currentColor" />
+              </svg>
+            </div>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="font-label text-sm font-semibold text-on-surface-variant hover:text-primary border-b border-transparent hover:border-primary pb-0.5 transition-colors duration-150 whitespace-nowrap shrink-0"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          <div className="hidden lg:flex items-center gap-7">
+            <nav className="flex items-center gap-6" aria-label="Primary Navigation">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="font-label text-[13px] font-semibold text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-secondary py-1 transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <a
+              href={`tel:${SITE_CONFIG.phoneTel}`}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-primary text-white font-label text-xs font-semibold hover:bg-primary-container transition-colors duration-150 whitespace-nowrap shrink-0 shadow-xs"
+            >
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="tabular-nums">{SITE_CONFIG.phoneDisplay}</span>
+            </a>
+          </div>
 
           {/* Mobile & Tablet Side Drawer Trigger */}
           <button
@@ -66,7 +92,7 @@ export function Header() {
             aria-label="Open navigation menu"
             aria-expanded={drawerOpen}
             aria-controls="side-nav-drawer"
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-outline-variant bg-surface-container text-on-surface hover:border-royal-gold hover:text-primary transition-colors duration-150 shrink-0 cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-outline-variant bg-surface-container-lowest text-primary hover:border-primary hover:bg-secondary-container transition-colors duration-150 shrink-0 cursor-pointer"
           >
             <Menu className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -83,7 +109,7 @@ export function Header() {
         {/* Backdrop */}
         <div
           onClick={closeDrawer}
-          className="absolute inset-0 bg-scrim/75 backdrop-blur-xs"
+          className="absolute inset-0 bg-scrim/55 backdrop-blur-xs"
         />
 
         {/* Right Side Panel */}
@@ -92,34 +118,41 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Site Navigation"
-          className={`absolute top-0 right-0 bottom-0 w-72 sm:w-80 max-w-[85vw] bg-surface-container-low border-l border-outline-variant flex flex-col shadow-2xl transition-transform duration-200 ease-out ${
+          className={`absolute top-0 right-0 bottom-0 w-72 sm:w-80 max-w-[85vw] bg-white border-l border-outline-variant flex flex-col shadow-2xl transition-transform duration-200 ease-out ${
             drawerOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="h-16 px-5 border-b border-outline-variant flex items-center justify-between gap-3">
+          <div className="h-[3px] w-full duxone-stripe shrink-0" aria-hidden="true" />
+
+          <div className="h-[68px] px-5 border-b border-outline-variant flex items-center justify-between gap-3 bg-surface-container-lowest">
             <div className="flex items-center gap-2.5 min-w-0">
-              <CrownLogo size="md" />
-              <span className="font-headline text-xs font-bold text-on-surface uppercase tracking-wider truncate">
-                {SITE_CONFIG.brandName}
-              </span>
+              <CrownLogo size="sm" tone="blue" />
+              <div className="flex flex-col min-w-0 leading-none">
+                <span className="font-headline text-xs font-bold text-primary uppercase tracking-wider truncate">
+                  {SITE_CONFIG.brandName}
+                </span>
+                <span className="mt-0.5 font-label text-[9px] font-semibold text-outline uppercase tracking-wider truncate">
+                  Symbol of Excellence
+                </span>
+              </div>
             </div>
             <button
               type="button"
               onClick={closeDrawer}
               aria-label="Close navigation menu"
-              className="w-10 h-10 rounded-sm border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface hover:border-royal-gold hover:text-primary transition-colors shrink-0 cursor-pointer"
+              className="w-9 h-9 rounded-sm border border-outline-variant bg-white flex items-center justify-center text-primary hover:bg-secondary-container transition-colors shrink-0 cursor-pointer"
             >
-              <X className="w-5 h-5" aria-hidden="true" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-4 py-6 flex flex-col gap-1" aria-label="Mobile Navigation">
+          <nav className="flex-1 overflow-y-auto px-4 py-5 flex flex-col gap-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={closeDrawer}
-                className="flex items-center justify-between px-3 py-3.5 rounded-sm font-label text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-150"
+                className="flex items-center justify-between px-3 py-3.5 rounded-sm font-label text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-secondary-container/70 border-l-2 border-transparent hover:border-primary transition-colors duration-150"
               >
                 <span>{link.label}</span>
                 <ChevronRight className="w-4 h-4 text-outline" aria-hidden="true" />
@@ -127,9 +160,17 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="p-5 border-t border-outline-variant text-xs text-outline">
-            <p className="font-body text-primary mb-1">{SITE_CONFIG.tagline}</p>
-            <p className="font-body tabular-nums">{SITE_CONFIG.phoneDisplay}</p>
+          <div className="p-5 border-t border-outline-variant bg-gradient-to-br from-primary to-secondary text-white">
+            <p className="font-label text-[11px] font-semibold text-[#e6f2fc] tracking-wider uppercase mb-1.5">
+              {SITE_CONFIG.tagline}
+            </p>
+            <a
+              href={`tel:${SITE_CONFIG.phoneTel}`}
+              className="inline-flex items-center gap-2 font-body text-sm font-semibold text-white hover:text-[#e6f2fc] transition-colors tabular-nums"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              <span>{SITE_CONFIG.phoneDisplay}</span>
+            </a>
           </div>
         </aside>
       </div>
