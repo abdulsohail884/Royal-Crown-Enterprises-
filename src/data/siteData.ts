@@ -7,7 +7,7 @@ export const ASSETS = {
   beforePaint: '/src/assets/images/ba_before_paint_1797892564553.jpg',
   afterPaint: '/src/assets/images/ba_after_paint_1797892565683.jpg',
   productBasecoat3d: '/src/assets/images/duxone_basecoat_work_1798035694311.jpg',
-  productMixing3d: '/assets/aistudio/image_efbefdbc.png',
+  productMixing3d: '/assets/aistudio/image_8bd95499.png',
   productClearcoat3d: '/src/assets/images/clearcoat_worker_1797946252569.jpg',
   productPrimer3d: '/src/assets/images/primer_worker_1797946254904.jpg',
   productThinner3d: '/src/assets/images/thinner_worker_1797946284354.jpg',
@@ -106,7 +106,7 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
     ],
     image: ASSETS.productMixing3d,
     imageAlt: 'Colour mixing technician pouring automotive paint from a blue Duxone toner can onto the mixing scale in front of the Duxone rack',
-    imageFit: 'contain',
+    imagePosition: 'object-[45%_20%]',
     graphicKey: 'mixing',
   },
   {
