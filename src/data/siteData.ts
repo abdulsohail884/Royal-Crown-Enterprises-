@@ -7,13 +7,14 @@ export const ASSETS = {
   beforePaint: '/src/assets/images/ba_before_paint_1797892564553.jpg',
   afterPaint: '/src/assets/images/ba_after_paint_1797892565683.jpg',
   productBasecoat3d: '/src/assets/images/duxone_basecoat_work_1798035694311.jpg',
-  productMixing3d: '/src/assets/images/duxone_mixing_single_1798035734617.jpg',
+  productMixing3d: '/assets/aistudio/image_efbefdbc.png',
   productClearcoat3d: '/src/assets/images/clearcoat_worker_1797946252569.jpg',
   productPrimer3d: '/src/assets/images/primer_worker_1797946254904.jpg',
   productThinner3d: '/src/assets/images/thinner_worker_1797946284354.jpg',
   productConsumables3d: '/src/assets/images/consumables_worker_1797946284879.jpg',
   mixingStudio3d: '/src/assets/images/duxone_rack_team_1798035694822.jpg',
   duxoneRackReal: '/assets/aistudio/image_f21f5e58.png',
+  heroRackWatermark: '/assets/aistudio/DUXONE_Paint_Mixing_Rack_Display_fbca84c7.png',
   serviceCollision: '/src/assets/images/service_collision_work_1798035732393.jpg',
   serviceRefinishing: '/src/assets/images/service_refinish_work_1798035734975.jpg',
   serviceBumper: '/src/assets/images/service_bumper_work_1798035734722.jpg',
@@ -38,6 +39,8 @@ export const SITE_CONFIG = {
     'Ground Floor, Haines Road, 3, 1st Cross Rd, Sulthangunta, Shivaji Nagar, Bengaluru, Karnataka 560051',
   phoneDisplay: '+91 98447 19514',
   phoneTel: '+919844719514',
+  phoneSecondaryDisplay: '+91 88928 57177',
+  phoneSecondaryTel: '+918892857177',
   whatsappNumber: '919844719514',
   whatsappMessage:
     'Hello Royal Crown Enterprises, I would like to enquire about Duxone paints, custom colour mixing, and automotive paint materials. Please share availability and details.',
@@ -61,6 +64,8 @@ export interface ProductItem {
   highlights: string[];
   image: string;
   imageAlt: string;
+  imagePosition?: string;
+  imageFit?: 'cover' | 'contain';
   graphicKey: ProductGraphicKey;
 }
 
@@ -100,7 +105,8 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
       'Freshly mixed batches ready for spray-gun application',
     ],
     image: ASSETS.productMixing3d,
-    imageAlt: 'Colour mixing technician pouring metallic blue paint from a blue Duxone toner can onto a digital weighing scale in front of the mixing rack',
+    imageAlt: 'Colour mixing technician pouring automotive paint from a blue Duxone toner can onto the mixing scale in front of the Duxone rack',
+    imageFit: 'contain',
     graphicKey: 'mixing',
   },
   {

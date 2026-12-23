@@ -84,12 +84,22 @@ export function ProductsSection({ onViewProduct, onEnquireProduct }: ProductsSec
               className="group h-full flex flex-col justify-between rounded-md bg-white border border-outline-variant shadow-[0_2px_12px_rgba(29,111,165,0.05)] overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_14px_30px_rgba(29,111,165,0.12)]"
             >
               <div>
-                <div className="relative w-full aspect-[16/9] bg-surface-container overflow-hidden border-b-2 border-outline-variant group-hover:border-primary transition-colors duration-200">
+                <div
+                  className={`relative w-full aspect-[4/3] overflow-hidden border-b-2 border-outline-variant group-hover:border-primary transition-colors duration-200 ${
+                    product.imageFit === 'contain'
+                      ? 'bg-gradient-to-b from-[#eff7fd] to-[#dcecf9]'
+                      : 'bg-surface-container'
+                  }`}
+                >
                   <StudioImage
                     src={product.image}
                     alt={product.imageAlt}
                     fallbackTitle={product.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                      product.imageFit === 'contain'
+                        ? 'object-contain object-center p-1'
+                        : `object-cover ${product.imagePosition ?? 'object-top'}`
+                    }`}
                   />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-primary/90 backdrop-blur-xs text-white font-mono text-[11px] font-bold tracking-wider tabular-nums shadow-xs">
                     {product.index}

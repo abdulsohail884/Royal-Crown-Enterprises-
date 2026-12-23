@@ -34,21 +34,21 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-outline-variant shadow-[0_2px_14px_rgba(29,111,165,0.06)]">
-        {/* Crisp light-blue Duxone top bar */}
+        {/* Crisp light-blue Duxone top accent line */}
         <div className="h-[3px] w-full duxone-stripe" aria-hidden="true" />
 
-        <div className="max-w-7xl mx-auto px-4 md:px-6 h-[68px] lg:h-[78px] flex items-center justify-between gap-6">
-          {/* Brand Lockup with PDF Monogram & Duxone-style slanted swoosh */}
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-[68px] lg:h-[78px] flex items-center justify-between gap-4 xl:gap-6">
+          {/* Brand Lockup with PDF Monogram & straight full-width underline */}
           <a
             href="#hero"
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
+            className="flex items-center gap-2.5 xl:gap-3 whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
           >
             <CrownLogo size="md" tone="blue" />
             <div className="inline-flex flex-col w-fit leading-none">
-              <span className="font-headline text-sm sm:text-[15px] font-bold text-primary tracking-[0.06em] uppercase whitespace-nowrap">
+              <span className="font-headline text-[13px] sm:text-sm xl:text-[15px] font-bold text-primary tracking-[0.05em] uppercase whitespace-nowrap">
                 {SITE_CONFIG.brandName}
               </span>
-              <span className="mt-1 font-label text-[9.5px] font-semibold text-outline tracking-[0.15em] uppercase whitespace-nowrap">
+              <span className="mt-1 font-label text-[9px] xl:text-[9.5px] font-semibold text-outline tracking-[0.14em] uppercase whitespace-nowrap">
                 Authorized Duxone® Partner
               </span>
               <span
@@ -58,27 +58,39 @@ export function Header() {
             </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-7">
-            <nav className="flex items-center gap-6" aria-label="Primary Navigation">
+          {/* Desktop Navigation + Dual Phone Numbers inside the Home Bar */}
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 min-w-0">
+            <nav className="flex items-center gap-4 xl:gap-6" aria-label="Primary Navigation">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="font-label text-[13px] font-semibold text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-secondary py-1 transition-colors duration-150 whitespace-nowrap shrink-0"
+                  className="font-label text-[12px] xl:text-[13px] font-semibold text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-secondary py-1 transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
 
-            <a
-              href={`tel:${SITE_CONFIG.phoneTel}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-primary text-white font-label text-xs font-semibold hover:bg-primary-container transition-colors duration-150 whitespace-nowrap shrink-0 shadow-xs"
-            >
-              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="tabular-nums">{SITE_CONFIG.phoneDisplay}</span>
-            </a>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-sm bg-surface-container-lowest border border-outline-variant shrink-0">
+              <span className="w-7 h-7 rounded-sm bg-secondary-container text-primary flex items-center justify-center shrink-0">
+                <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+              <div className="flex flex-col leading-[1.25] font-label text-[10.5px] xl:text-[11px] font-bold text-on-surface tabular-nums">
+                <a
+                  href={`tel:${SITE_CONFIG.phoneTel}`}
+                  className="hover:text-primary transition-colors whitespace-nowrap"
+                >
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+                <a
+                  href={`tel:${SITE_CONFIG.phoneSecondaryTel}`}
+                  className="hover:text-primary transition-colors whitespace-nowrap"
+                >
+                  {SITE_CONFIG.phoneSecondaryDisplay}
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Mobile & Tablet Side Drawer Trigger */}
@@ -160,13 +172,22 @@ export function Header() {
             <p className="font-label text-[11px] font-semibold text-[#e6f2fc] tracking-wider uppercase mb-1.5">
               {SITE_CONFIG.tagline}
             </p>
-            <a
-              href={`tel:${SITE_CONFIG.phoneTel}`}
-              className="inline-flex items-center gap-2 font-body text-sm font-semibold text-white hover:text-[#e6f2fc] transition-colors tabular-nums"
-            >
-              <Phone className="w-4 h-4" aria-hidden="true" />
-              <span>{SITE_CONFIG.phoneDisplay}</span>
-            </a>
+            <div className="flex flex-col gap-1.5">
+              <a
+                href={`tel:${SITE_CONFIG.phoneTel}`}
+                className="inline-flex items-center gap-2 font-body text-sm font-semibold text-white hover:text-[#e6f2fc] transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{SITE_CONFIG.phoneDisplay}</span>
+              </a>
+              <a
+                href={`tel:${SITE_CONFIG.phoneSecondaryTel}`}
+                className="inline-flex items-center gap-2 font-body text-sm font-semibold text-white hover:text-[#e6f2fc] transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{SITE_CONFIG.phoneSecondaryDisplay}</span>
+              </a>
+            </div>
           </div>
         </aside>
       </div>

@@ -17,15 +17,19 @@ export function HeroSection() {
     >
       <div className="relative flex-1 min-h-[520px] lg:min-h-[600px] flex items-center">
         <StudioImage
-          src={ASSETS.duxoneRackReal}
-          alt="Royal Crown Enterprises authorized Duxone automotive paint mixing rack loaded with blue toner cans"
+          src={ASSETS.heroRackWatermark}
+          alt="Cropped Duxone automotive paint mixing rack watermark backdrop"
           fallbackTitle="Royal Crown Enterprises — Duxone® Paint Systems"
           loading="eager"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-85 pointer-events-none select-none"
         />
-        {/* Clean left-to-right light readability scrim preserving the real Duxone mixing rack on the right */}
+        {/* Smooth light-to-dark left-to-right watermark wash over the cropped Duxone rack */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-white/95 via-[#f2f7fc]/88 md:via-[#f2f7fc]/76 to-[#f2f7fc]/40 md:to-[#f2f7fc]/10"
+          className="absolute inset-0 bg-gradient-to-r from-[#f8fcff] via-[#e4f0fa]/72 to-[#134c75]/55"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-white/55 via-transparent to-[#1d6fa5]/18"
           aria-hidden="true"
         />
 

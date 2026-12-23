@@ -307,7 +307,7 @@ export function QuickActionModal({ action, onClose }: QuickActionModalProps) {
   if (!action) return null;
 
   let title = 'WhatsApp Enquiry';
-  let description = `Message Royal Crown Enterprises on WhatsApp (${SITE_CONFIG.phoneDisplay}) with your vehicle details.`;
+  let description = `Message Royal Crown Enterprises on WhatsApp (${SITE_CONFIG.phoneDisplay}) or call ${SITE_CONFIG.phoneSecondaryDisplay} with your vehicle details.`;
   let copyValue: string = SITE_CONFIG.whatsappMessage;
   let externalHref =
     action.href ??
@@ -321,10 +321,10 @@ export function QuickActionModal({ action, onClose }: QuickActionModalProps) {
   if (action.kind === 'call') {
     title = 'Call Royal Crown Enterprises';
     description =
-      'Speak directly with our workshop team at Haines Road, Shivaji Nagar, Bengaluru to schedule your vehicle inspection.';
-    copyValue = SITE_CONFIG.phoneDisplay;
+      'Speak directly with our team at Haines Road, Shivaji Nagar, Bengaluru on either business number below.';
+    copyValue = `${SITE_CONFIG.phoneDisplay} / ${SITE_CONFIG.phoneSecondaryDisplay}`;
     externalHref = `tel:${SITE_CONFIG.phoneTel}`;
-    externalLabel = 'Dial Number';
+    externalLabel = 'Call Primary';
     isExternalTab = false;
     Icon = Phone;
   } else if (action.kind === 'directions') {
@@ -426,6 +426,15 @@ export function QuickActionModal({ action, onClose }: QuickActionModalProps) {
             <span>{externalLabel}</span>
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
+          {action.kind === 'call' ? (
+            <a
+              href={`tel:${SITE_CONFIG.phoneSecondaryTel}`}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-secondary text-white font-label text-xs font-semibold hover:bg-primary transition-colors tabular-nums"
+            >
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{SITE_CONFIG.phoneSecondaryDisplay}</span>
+            </a>
+          ) : null}
         </div>
       </div>
     </div>

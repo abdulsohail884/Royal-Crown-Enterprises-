@@ -326,11 +326,39 @@ export default function App() {
                     ))}
                   </p>
                 </div>
-                <div className="flex items-center gap-3 pt-3 border-t border-outline-variant">
-                  <Phone className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                  <span className="font-label text-sm font-bold text-on-surface tabular-nums">
-                    {SITE_CONFIG.phoneDisplay}
-                  </span>
+                <div className="pt-3 border-t border-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href={`tel:${SITE_CONFIG.phoneTel}`}
+                    className="group flex items-center gap-2.5 p-2.5 rounded-sm bg-white border border-outline-variant hover:border-primary transition-colors"
+                  >
+                    <span className="w-8 h-8 rounded-sm bg-secondary-container text-primary group-hover:bg-primary group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                    <div className="flex flex-col leading-tight min-w-0">
+                      <span className="font-label text-[9.5px] font-bold text-outline uppercase tracking-wider">
+                        Primary · WhatsApp
+                      </span>
+                      <span className="font-label text-[13px] font-bold text-on-surface tabular-nums whitespace-nowrap">
+                        {SITE_CONFIG.phoneDisplay}
+                      </span>
+                    </div>
+                  </a>
+                  <a
+                    href={`tel:${SITE_CONFIG.phoneSecondaryTel}`}
+                    className="group flex items-center gap-2.5 p-2.5 rounded-sm bg-white border border-outline-variant hover:border-primary transition-colors"
+                  >
+                    <span className="w-8 h-8 rounded-sm bg-secondary-container text-primary group-hover:bg-primary group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                    <div className="flex flex-col leading-tight min-w-0">
+                      <span className="font-label text-[9.5px] font-bold text-outline uppercase tracking-wider">
+                        Alternate Line
+                      </span>
+                      <span className="font-label text-[13px] font-bold text-on-surface tabular-nums whitespace-nowrap">
+                        {SITE_CONFIG.phoneSecondaryDisplay}
+                      </span>
+                    </div>
+                  </a>
                 </div>
               </div>
 
@@ -430,13 +458,22 @@ export default function App() {
               <p className="font-body text-xs leading-relaxed text-[#e0effa] max-w-sm">
                 {SITE_CONFIG.addressFull}.
               </p>
-              <a
-                href={`tel:${SITE_CONFIG.phoneTel}`}
-                className="inline-flex items-center gap-2 font-label text-sm font-semibold text-white hover:text-[#dff0fb] transition-colors w-fit tabular-nums"
-              >
-                <Phone className="w-4 h-4" aria-hidden="true" />
-                <span>{SITE_CONFIG.phoneDisplay}</span>
-              </a>
+              <div className="flex flex-col gap-1.5">
+                <a
+                  href={`tel:${SITE_CONFIG.phoneTel}`}
+                  className="inline-flex items-center gap-2 font-label text-sm font-semibold text-white hover:text-[#dff0fb] transition-colors w-fit tabular-nums"
+                >
+                  <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
+                </a>
+                <a
+                  href={`tel:${SITE_CONFIG.phoneSecondaryTel}`}
+                  className="inline-flex items-center gap-2 font-label text-sm font-semibold text-white hover:text-[#dff0fb] transition-colors w-fit tabular-nums"
+                >
+                  <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{SITE_CONFIG.phoneSecondaryDisplay}</span>
+                </a>
+              </div>
             </div>
 
             <div className="md:col-span-4 flex flex-col gap-3">
