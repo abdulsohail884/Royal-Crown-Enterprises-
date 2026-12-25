@@ -23,9 +23,9 @@ export function HeroSection() {
           loading="eager"
           className="absolute inset-0 w-full h-full object-cover object-right opacity-85 pointer-events-none select-none"
         />
-        {/* Smooth light-to-dark left-to-right watermark wash over the cropped Duxone rack */}
+        {/* Smooth light-to-dark left-to-right watermark wash giving text crisp contrast while keeping the rack rich on the right */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#f8fcff] via-[#e4f0fa]/72 to-[#134c75]/55"
+          className="absolute inset-0 bg-gradient-to-r from-[#f8fcff] via-[#eef6fc]/88 via-[54%] to-[#134c75]/55"
           aria-hidden="true"
         />
         <div
@@ -34,7 +34,7 @@ export function HeroSection() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-6 py-16 md:py-24">
-          <div className="max-w-2xl flex flex-col gap-5">
+          <div className="max-w-3xl flex flex-col gap-5">
             <div className="inline-flex items-center gap-3 self-start">
               <span className="h-0.5 w-8 bg-primary" aria-hidden="true" />
               <p className="font-label text-[11px] sm:text-xs font-bold text-primary tracking-[0.15em] uppercase">
@@ -43,15 +43,24 @@ export function HeroSection() {
             </div>
 
             <h1
-              className="font-display font-extrabold text-on-surface uppercase tracking-tight leading-[1.06] text-balance"
+              className="font-display font-extrabold text-on-surface uppercase tracking-tight leading-[1.06]"
               style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)' }}
             >
-              Precision Colour. <span className="text-primary">Genuine Duxone®.</span>
+              Precision Colour.
+              <br />
+              <span className="text-primary">Premium Finish.</span>
             </h1>
 
-            <p className="font-headline text-lg md:text-[22px] font-semibold text-secondary text-balance">
-              Authorized Duxone® Distributor, Colour Mixing Shop &amp; Paint Materials.
-            </p>
+            <div className="flex flex-col gap-2.5 border-l-[3px] border-primary pl-4">
+              <p className="font-headline text-lg md:text-[22px] font-bold text-on-surface text-balance">
+                Authorized Duxone® Distributor
+              </p>
+              <p className="font-body text-sm md:text-[15.5px] font-bold text-on-secondary-container leading-relaxed">
+                Automotive Paints <span className="text-primary px-1">|</span> DuPont Colour Mixing{' '}
+                <span className="text-primary px-1">|</span> Coramax Paint{' '}
+                <span className="text-primary px-1">|</span> Duxone® &amp; Paint Materials
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-3">
               <a
