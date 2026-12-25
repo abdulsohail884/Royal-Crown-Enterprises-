@@ -6,7 +6,7 @@ export const ASSETS = {
   dentingRepair: '/src/assets/images/service_denting_repair_1797892564172.jpg',
   beforePaint: '/src/assets/images/ba_before_paint_1797892564553.jpg',
   afterPaint: '/src/assets/images/ba_after_paint_1797892565683.jpg',
-  productBasecoat3d: '/src/assets/images/duxone_basecoat_work_1798035694311.jpg',
+  productBasecoat3d: '/assets/aistudio/image_17760f93.png',
   productMixing3d: '/assets/aistudio/image_8bd95499.png',
   productCromax: '/assets/aistudio/image_8a6242e0.png',
   productClearcoat3d: '/src/assets/images/clearcoat_worker_1797946252569.jpg',
@@ -87,7 +87,8 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
       'Available in workshop-ready custom mix quantities',
     ],
     image: ASSETS.productBasecoat3d,
-    imageAlt: 'Technician checking a blue Duxone basecoat toner can and metallic colour swatch card in front of the Duxone mixing rack',
+    imageAlt: 'Technician in blue gloves and apron holding a Duxone basecoat toner can above colour swatch charts in front of the Duxone mixing rack',
+    imagePosition: 'object-[50%_15%]',
     graphicKey: 'basecoat',
   },
   {
