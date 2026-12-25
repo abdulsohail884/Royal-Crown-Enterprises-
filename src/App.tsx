@@ -125,7 +125,7 @@ export default function App() {
                   mixing, and refinishing solutions.
                 </p>
                 <p>
-                  We offer DuPont Colour Mixing solutions, Coramax Paint products, and Duxone®
+                  We offer DuPont Colour Mixing solutions, Cromax Paint products, and Duxone®
                   automotive refinishing systems, catering to professional garages, car body shops,
                   painters, and individual automotive enthusiasts.
                 </p>

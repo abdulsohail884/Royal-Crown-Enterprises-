@@ -57,7 +57,7 @@ export function HeroSection() {
               </p>
               <p className="font-body text-sm md:text-[15.5px] font-bold text-on-secondary-container leading-relaxed">
                 Automotive Paints <span className="text-primary px-1">|</span> DuPont Colour Mixing{' '}
-                <span className="text-primary px-1">|</span> Coramax Paint{' '}
+                <span className="text-primary px-1">|</span> Cromax Paint{' '}
                 <span className="text-primary px-1">|</span> Duxone® &amp; Paint Materials
               </p>
             </div>
