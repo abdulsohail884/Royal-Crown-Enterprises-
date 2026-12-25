@@ -8,6 +8,7 @@ export const ASSETS = {
   afterPaint: '/src/assets/images/ba_after_paint_1797892565683.jpg',
   productBasecoat3d: '/src/assets/images/duxone_basecoat_work_1798035694311.jpg',
   productMixing3d: '/assets/aistudio/image_8bd95499.png',
+  productCromax: '/assets/aistudio/image_8a6242e0.png',
   productClearcoat3d: '/src/assets/images/clearcoat_worker_1797946252569.jpg',
   productPrimer3d: '/src/assets/images/primer_worker_1797946254904.jpg',
   productThinner3d: '/src/assets/images/thinner_worker_1797946284354.jpg',
@@ -110,8 +111,28 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
     graphicKey: 'mixing',
   },
   {
-    id: 'clear-coats-hardeners',
+    id: 'custom-color-mixing-cromax',
     index: '03',
+    category: 'coats',
+    categoryLabel: 'Colour & Coats',
+    title: 'Custom Color Mixing in Cromax™',
+    shortDescription:
+      'High-accuracy Cromax™ (Axalta) automotive colour mixing engineered for fast coverage, vivid pigments, and seamless OEM shade matching.',
+    detailDescription:
+      'Backed by our dedicated Cromax™ mixing bank at Royal Crown Enterprises, we formulate solid, metallic, and pearl finishes with dependable colour accuracy and fast turnaround. Ideal for professional body shops, collision repair panels, and custom resprays requiring consistent, repeatable results.',
+    highlights: [
+      'Genuine Cromax™ (Axalta Coating Systems) tinting bank',
+      'Fast, accurate OEM formula and panel-sample matching',
+      'Smooth metallic and pearl laydown for seamless blending',
+    ],
+    image: ASSETS.productCromax,
+    imageAlt: 'Technician presenting the Cromax Axalta automotive colour mixing rack stocked with toner cans and 100% Color Match header',
+    imagePosition: 'object-[50%_15%]',
+    graphicKey: 'mixing',
+  },
+  {
+    id: 'clear-coats-hardeners',
+    index: '04',
     category: 'coats',
     categoryLabel: 'Colour & Coats',
     title: 'Clear Coats & Hardeners',
@@ -130,7 +151,7 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
   },
   {
     id: 'primers-putties',
-    index: '04',
+    index: '05',
     category: 'prep',
     categoryLabel: 'Prep & Chemicals',
     title: 'Primers, Surfacers & Body Putties',
@@ -149,7 +170,7 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
   },
   {
     id: 'thinners-reducers',
-    index: '05',
+    index: '06',
     category: 'prep',
     categoryLabel: 'Prep & Chemicals',
     title: 'Thinners, Reducers & Degreasers',
@@ -168,7 +189,7 @@ export const DUXONE_PRODUCTS: ProductItem[] = [
   },
   {
     id: 'workshop-consumables',
-    index: '06',
+    index: '07',
     category: 'consumables',
     categoryLabel: 'Consumables',
     title: 'Refinishing Consumables & Supplies',

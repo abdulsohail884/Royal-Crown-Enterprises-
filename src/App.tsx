@@ -117,16 +117,40 @@ export default function App() {
               <h2 className="font-headline text-3xl md:text-[40px] md:leading-[48px] font-bold text-on-surface text-balance">
                 Premier Destination for Automotive Refinishing in Bengaluru.
               </h2>
-              <p className="font-body text-base md:text-[17px] leading-relaxed text-on-surface-variant">
-                Since opening in 2026, Royal Crown Enterprises has become a premier destination for
-                automotive refinishing in Bengaluru. As an authorized Duxone channel partner, this
-                trusted auto care products store and body shop offers a comprehensive selection of
-                premium automotive paint materials. They cater to both professional garages and
-                individual car enthusiasts, providing high-quality solutions for every project.
-                Their extensive inventory features top-tier brands, ensuring that customers have
-                access to a complete range of paint systems, primers, clear coats, and fillers to
-                achieve a flawless finish every time.
-              </p>
+              <div className="flex flex-col gap-3.5 font-body text-[15px] md:text-base leading-relaxed text-on-surface-variant">
+                <p>
+                  Royal Crown Enterprises is a trusted destination for automotive refinishing
+                  products and paint solutions in Bengaluru. As an authorized Duxone® channel
+                  partner, we specialize in quality automotive paint materials, professional colour
+                  mixing, and refinishing solutions.
+                </p>
+                <p>
+                  We offer DuPont Colour Mixing solutions, Coramax Paint products, and Duxone®
+                  automotive refinishing systems, catering to professional garages, car body shops,
+                  painters, and individual automotive enthusiasts.
+                </p>
+                <p>
+                  Our product range includes automotive paints, colour mixing solutions, primers,
+                  surfacers, clear coats, hardeners, thinners, and body fillers.
+                </p>
+                <p>
+                  At Royal Crown Enterprises, our commitment is to deliver genuine products,
+                  accurate colour matching, reliable quality, and professional support to help
+                  achieve an exceptional finish on every vehicle.
+                </p>
+              </div>
+
+              <div className="pl-4 border-l-[3px] border-primary flex flex-col gap-1">
+                <p className="font-headline text-sm font-bold text-on-surface">
+                  Royal Crown Enterprises
+                </p>
+                <p className="font-body text-sm font-medium text-on-surface-variant">
+                  Your Trusted Partner in Automotive Paints &amp; Refinishing Solutions.
+                </p>
+                <p className="pt-1 font-label text-xs font-bold text-primary tracking-[0.1em] uppercase">
+                  PRECISION COLOUR. QUALITY PRODUCTS. PERFECT FINISH.
+                </p>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                 {ABOUT_CAPABILITIES.map((capability, idx) => {
